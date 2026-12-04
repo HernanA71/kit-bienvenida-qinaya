@@ -348,7 +348,7 @@
                 <div class="subtitle">Estrategia para la Mitigación de la Obsolescencia Tecnológica (EMOT) • Contrato CO1_PCCNTR_8880377-2026</div>
             </div>
             <div class="meta-pill">
-                <div><strong>Organización:</strong> SED Bogotá (51 IED)</div>
+                <div><strong>Organización:</strong> SED Bogotá (50 IED • 51 sedes)</div>
                 <div><strong>Consulta:</strong> <span id="fecha-hoy">Cargando...</span></div>
             </div>
         </div>
@@ -394,30 +394,18 @@
                 <div class="sub">Uso total en el periodo</div>
             </div>
             <div class="summary-item">
-                <h3>Uso Virtual (VDI)</h3>
-                <div class="value" id="kpi-vdi" style="color: #6d28d9;">0%</div>
-                <div class="sub">Respecto al uso local</div>
+                <h3>Cobertura Activa</h3>
+                <div class="value" id="kpi-cobertura" style="color: #0d9488;">0%</div>
+                <div class="sub">Equipos con telemetría activa</div>
             </div>
         </div>
 
-        <!-- Gráficos: Evolución Diaria + Distribución Local vs VDI -->
-        <div class="charts-grid">
+        <!-- Gráfico: Evolución Diaria (Ancho completo, uso generalizado) -->
+        <div style="margin-bottom: 28px;">
             <div class="chart-card">
                 <h3><i class="fas fa-chart-area" style="color: #1d4ed8;"></i> Actividad Diaria del Parque de Equipos (Periodo Seleccionado)</h3>
-                <div style="height: 215px;">
+                <div style="height: 235px;">
                     <canvas id="dailyActivityChart"></canvas>
-                </div>
-            </div>
-            <div class="chart-card">
-                <h3><i class="fas fa-chart-pie" style="color: #6d28d9;"></i> Distribución de Uso: Local vs. Nube (VDI)</h3>
-                <div class="donut-wrap">
-                    <div style="width: 195px; height: 195px;">
-                        <canvas id="computeTypeChart"></canvas>
-                    </div>
-                    <div style="font-size: 0.82rem; color: var(--text-secondary); line-height: 1.45;">
-                        <strong>Arquitectura Híbrida:</strong><br>
-                        Refleja el porcentaje de horas trabajadas en procesamiento local (Qinaya Linux) frente a escritorios virtuales en la nube (VDI).
-                    </div>
                 </div>
             </div>
         </div>
@@ -608,7 +596,7 @@
         <p style="margin-top: 14px; font-weight: 600; color: var(--navy-inst);">Consultando telemetría en tiempo real...</p>
     </div>
 
-    <script src="informe_ejecutivo_uso_v8.js?v=6.0"></script>
+    <script src="dashboard_sed_bogota_qinaya.js?v=1.0"></script>
     <script>
         // Gráfico de actividad diaria (Equipos Activos por Día) complementario a informe_ejecutivo_uso_v8.js
         let dailyChartInstance = null;
