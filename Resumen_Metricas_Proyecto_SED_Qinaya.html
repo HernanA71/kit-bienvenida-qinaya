@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resumen de Métricas del Proyecto — SED Bogotá • ÁGATA • Qinaya</title>
+  <meta name="description" content="Resumen ejecutivo mensual y semanal de métricas de uso, apropiación, soporte y formación — Proyecto ReNube SED Bogotá" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root {
+      --bg-page: #f1f5f9;
+      --bg-card: #ffffff;
+      --qinaya-navy: #0c2d57;
+      --qinaya-blue: #1d4ed8;
+      --qinaya-sky: #0284c7;
+      --qinaya-light: #eff6ff;
+      --emerald: #047857;
+      --border: #dbeafe;
+      --border-neutral: #e2e8f0;
+      --text-main: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      padding: 24px 18px 40px 18px;
+      font-size: 13.5px;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* ENCABEZADO INSTITUCIONAL CON LOGOS */
+    .inst-header {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--qinaya-navy);
+      border-radius: 14px;
+      padding: 18px 26px;
+      box-shadow: 0 4px 16px rgba(12, 45, 87, 0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .logos-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-neutral);
+    }
+    .logos-pair {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .logo-sep {
+      width: 1px;
+      height: 32px;
+      background: #cbd5e1;
+    }
+    .logo-sed { height: 46px; object-fit: contain; }
+    .logo-agata { height: 32px; object-fit: contain; }
+    .logo-renube { height: 44px; object-fit: contain; }
+    .logo-qinaya { height: 38px; object-fit: contain; }
+
+    .header-meta {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--qinaya-navy);
+      line-height: 1.2;
+    }
+    .brand-sub {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+    .corte-pill {
+      background: var(--qinaya-light);
+      border: 1px solid #bfdbfe;
+      color: var(--qinaya-navy);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: 0.78rem;
+    }
+
+    /* FICHA CONSOLIDADA GLOBAL */
+    .hero-ficha {
+      background: #ffffff;
+      border: 2px solid #bfdbfe;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(12, 45, 87, 0.07);
+    }
+    .hero-header {
+      background: linear-gradient(135deg, #0c2d57 0%, #1e40af 100%);
+      color: #ffffff;
+      padding: 18px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .hero-header h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+    .hero-header p {
+      font-size: 0.82rem;
+      color: #bfdbfe;
+      margin-top: 3px;
+    }
+    .hero-pill {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #fff;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .comparison-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      padding: 20px 24px;
+      background: #f8fafc;
+    }
+    @media (max-width: 880px) {
+      .comparison-grid { grid-template-columns: 1fr; }
+    }
+
+    .summary-box {
+      background: #ffffff;
+      border: 1px solid #dbeafe;
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .summary-box.featured {
+      border: 2px solid #0284c7;
+      background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 100%);
+    }
+    .box-tag {
+      display: inline-flex;
+      align-items: center;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      width: fit-content;
+    }
+    .tag-navy { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+    .tag-sky { background: #0284c7; color: #ffffff; }
+    .box-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--qinaya-navy);
+    }
+
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .kpi-mini {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 10px 10px;
+      text-align: center;
+    }
+    .featured .kpi-mini {
+      background: #ffffff;
+      border-color: #bae6fd;
+    }
+    .kpi-mini .num {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.38rem;
+      font-weight: 800;
+      color: var(--qinaya-navy);
+      line-height: 1.1;
+    }
+    .kpi-mini .lbl {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+    .kpi-mini .sub {
+      font-size: 0.68rem;
+      color: #0284c7;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .split-box {
+      background: #f8fafc;
+      border: 1px solid #dbeafe;
+      border-radius: 10px;
+      padding: 10px 13px;
+    }
+    .featured .split-box {
+      background: #ffffff;
+      border-color: #bae6fd;
+    }
+    .split-hdr {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .local-lbl { color: #0c2d57; }
+    .vm-lbl { color: #0284c7; }
+    .split-bar {
+      height: 10px;
+      width: 100%;
+      background: #e0f2fe;
+      border-radius: 99px;
+      overflow: hidden;
+      display: flex;
+    }
+    .split-fill-local { background: linear-gradient(90deg, #0c2d57, #1d4ed8); height: 100%; }
+    .split-fill-vm { background: linear-gradient(90deg, #0284c7, #38bdf8); height: 100%; }
+    .split-foot {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.71rem;
+      color: var(--text-muted);
+      margin-top: 5px;
+      font-weight: 600;
+    }
+
+    .bullet-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+    .bullet-list li {
+      background: #f8fafc;
+      border-left: 3px solid #1d4ed8;
+      padding: 8px 11px;
+      border-radius: 0 8px 8px 0;
+    }
+    .featured .bullet-list li {
+      background: #ffffff;
+      border-left-color: #0284c7;
+    }
+    .bullet-list strong { color: var(--qinaya-navy); }
+
+    /* PANEL DE GRÁFICAS */
+    .charts-panel {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 18px;
+    }
+    @media (max-width: 900px) {
+      .charts-panel { grid-template-columns: 1fr; }
+    }
+    .chart-box {
+      background: #ffffff;
+      border: 1px solid #dbeafe;
+      border-radius: 14px;
+      padding: 18px 20px;
+      box-shadow: 0 2px 10px rgba(12, 45, 87, 0.04);
+    }
+    .chart-box h3 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--qinaya-navy);
+      margin-bottom: 10px;
+    }
+
+    /* SECCIONES DE FICHAS */
+    .section-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--qinaya-navy);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #dbeafe;
+    }
+    .section-title span.sub-note {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .monthly-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 13px;
+    }
+    @media (max-width: 1120px) {
+      .monthly-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 720px) {
+      .monthly-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 480px) {
+      .monthly-grid { grid-template-columns: 1fr; }
+    }
+
+    .weekly-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 13px;
+    }
+    @media (max-width: 1120px) {
+      .weekly-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 720px) {
+      .weekly-grid { grid-template-columns: 1fr; }
+    }
+
+    .mini-ficha {
+      background: #ffffff;
+      border: 1px solid #dbeafe;
+      border-radius: 12px;
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      box-shadow: 0 2px 8px rgba(12, 45, 87, 0.04);
+    }
+    .mini-ficha.peak {
+      border: 2px solid #1d4ed8;
+      background: linear-gradient(180deg, #ffffff 0%, #eff6ff 100%);
+    }
+    .mini-ficha-hdr {
+      border-bottom: 1px solid #f1f5f9;
+      padding-bottom: 7px;
+    }
+    .mini-ficha-hdr .wlabel {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #0284c7;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .mini-ficha-hdr .wdates {
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--qinaya-navy);
+      margin-top: 1px;
+    }
+    .mini-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .mini-stat {
+      background: #f8fafc;
+      padding: 6px 8px;
+      border-radius: 7px;
+      border: 1px solid #e2e8f0;
+    }
+    .mini-stat .v {
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--qinaya-navy);
+    }
+    .mini-stat .k {
+      font-size: 0.65rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .mini-split-pill {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 7px;
+      padding: 5px 8px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--qinaya-navy);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .mini-split-pill span.vm { color: #0284c7; }
+    .mini-notes {
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      line-height: 1.38;
+    }
+
+    .footer-inst {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      padding: 16px 12px 4px 12px;
+      border-top: 1px solid var(--border-neutral);
+      line-height: 1.6;
+    }
+    .footer-inst a {
+      color: var(--qinaya-blue);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .footer-inst a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- ENCABEZADO INSTITUCIONAL -->
+    <header class="inst-header">
+      <div class="logos-row">
+        <div class="logos-pair">
+          <img src="logo_sed_bogota.png" alt="Secretaría de Educación del Distrito" class="logo-sed" />
+          <div class="logo-sep"></div>
+          <img src="logo_agata.png" alt="ÁGATA" class="logo-agata" />
+        </div>
+        <div class="logos-pair">
+          <img src="logo_renube.png" alt="Proyecto ReNube" class="logo-renube" />
+          <div class="logo-sep"></div>
+          <img src="logo Qinaya.png" alt="Qinaya" class="logo-qinaya" />
+        </div>
+      </div>
+      <div class="header-meta">
+        <div>
+          <div class="brand-title">Resumen de Métricas del Proyecto — SED Bogotá • Qinaya ReNube</div>
+          <div class="brand-sub">Evolución mensual y semanal de uso en aulas, promedio horas/día (jornada escolar), arquitectura híbrida Local vs. VDI, formación y soporte</div>
+        </div>
+        <div class="corte-pill">Corte Oficial API: 4 de Diciembre de 2026</div>
+      </div>
+    </header>
+
+    <!-- CONSOLIDADO EJECUTIVO -->
+    <section class="hero-ficha">
+      <div class="hero-header">
+        <div>
+          <h1>Consolidado General de Operación — Estrategia EMOT (51 IED • 1.001 Estaciones)</h1>
+          <p>Contrato Interadministrativo CO1_PCCNTR_8880377-2026 • Fuente: API de Telemetría Qinaya (Organización SED Bogotá)</p>
+        </div>
+        <div class="hero-pill">Promedio Diario Global: 5,7 horas/día • 87,5% Local / 12,5% Nube VDI</div>
+      </div>
+
+      <div class="comparison-grid">
+
+        <!-- COLUMNA 1: ACUMULADO DEL PROYECTO -->
+        <div class="summary-box featured">
+          <span class="box-tag tag-sky">Acumulado Proyecto • 4 Marzo al 4 Diciembre 2026</span>
+          <div class="box-title">Desempeño Global del Parque Instalado (178 Días con Actividad)</div>
+
+          <div class="kpi-row">
+            <div class="kpi-mini">
+              <div class="num">50 + 1</div>
+              <div class="lbl">IED Instaladas</div>
+              <div class="sub">50 API + 1 rural offline</div>
+            </div>
+            <div class="kpi-mini">
+              <div class="num">933 / 1.001</div>
+              <div class="lbl">PCs en Línea API</div>
+              <div class="sub">+50 offline (983 oper.)</div>
+            </div>
+            <div class="kpi-mini">
+              <div class="num">5,7 h/día</div>
+              <div class="lbl">Prom. Horas / Día</div>
+              <div class="sub">41.436 días-máquina</div>
+            </div>
+          </div>
+
+          <div class="split-box">
+            <div class="split-hdr">
+              <span class="local-lbl">Uso Sistema Local: 87,5% (5,0 h/día)</span>
+              <span class="vm-lbl">Compu Virtual (Nube VDI): 12,5% (0,7 h/día)</span>
+            </div>
+            <div class="split-bar">
+              <div class="split-fill-local" style="width: 87.5%;"></div>
+              <div class="split-fill-vm" style="width: 12.5%;"></div>
+            </div>
+            <div class="split-foot">
+              <span>237.239 horas acumuladas de uso real</span>
+              <span>Pico histórico: 457 PCs en 1 día (15 Sep)</span>
+            </div>
+          </div>
+
+          <ul class="bullet-list">
+            <li><strong>Cobertura de Formación y Apropiación:</strong> <strong>37 IED</strong> con sesiones sincrónicas y actas PDF verificables (<strong>+125 docentes y directivos</strong>, nota 4,65/5,0), 5 sedes en modalidad asistida y 9 en gestión activa (100% gestión documentada sobre las 51 IED).</li>
+            <li><strong>Ciclo Distrital de Webinars 2026 (3 de 3):</strong> Ejecutados el 1 de octubre (Archivos en la Nube), 5 de noviembre (Scratch local) y 19 de noviembre (MakeCode Arcade), con grabaciones y guías en el Kit de Bienvenida.</li>
+            <li><strong>Soporte Técnico y ANS:</strong> <strong>72 soportes atendidos y cerrados (100%)</strong> con sus 72 actas PDF firmadas en sede, satisfacción promedio <strong>4,84 / 5,0</strong> y capacitación práctica en aula integrada en cada visita.</li>
+          </ul>
+        </div>
+
+        <!-- COLUMNA 2: CIERRE NOVIEMBRE Y ARRANQUE DICIEMBRE -->
+        <div class="summary-box">
+          <span class="box-tag tag-navy">Cierre Calendario Escolar • Noviembre y Corte Diciembre 2026</span>
+          <div class="box-title">Comportamiento de Cierre del Año Escolar y Hoja de Ruta 2027</div>
+
+          <div class="kpi-row">
+            <div class="kpi-mini">
+              <div class="num">44</div>
+              <div class="lbl">IED Activas Nov</div>
+              <div class="sub">570 PCs encendidos</div>
+            </div>
+            <div class="kpi-mini">
+              <div class="num">5,6 h/día</div>
+              <div class="lbl">Prom. Diario Nov</div>
+              <div class="sub">22.150 horas en el mes</div>
+            </div>
+            <div class="kpi-mini">
+              <div class="num">15 IED</div>
+              <div class="lbl">Activas 1–4 Dic</div>
+              <div class="sub">29 PCs • 5,4 h/día</div>
+            </div>
+          </div>
+
+          <div class="split-box">
+            <div class="split-hdr">
+              <span class="local-lbl">Noviembre Local: 84,1% (4,7 h/día)</span>
+              <span class="vm-lbl">Compu Virtual (Nube): 15,9% (0,9 h/día)</span>
+            </div>
+            <div class="split-bar">
+              <div class="split-fill-local" style="width: 84.1%;"></div>
+              <div class="split-fill-vm" style="width: 15.9%;"></div>
+            </div>
+            <div class="split-foot">
+              <span>Pico mensual Noviembre: 388 PCs simultáneos</span>
+              <span>Vigencia garantías: Mar 2027 – Sep 2027</span>
+            </div>
+          </div>
+
+          <ul class="bullet-list">
+            <li><strong>Comportamiento Estacional Esperado:</strong> Durante las dos primeras semanas de noviembre operaron entre 41 y 42 colegios (484–497 PCs), disminuyendo progresivamente hacia el cierre de notas y receso escolar de inicio de diciembre (15 colegios activos del 1 al 4 dic).</li>
+            <li><strong>Encuesta Pedagógica de Cierre 2026:</strong> Distribuida el 30 de noviembre por los 51 grupos de WhatsApp institucionales para recoger evaluación de impacto y priorizar programas y temáticas para 2027.</li>
+            <li><strong>Continuidad 2027:</strong> Mantenimiento del acompañamiento vía WhatsApp, refuerzo pedagógico en visitas técnicas (instalación de suites como GCompris y STEM) y nueva fase de Webinars 2027 concertada con ÁGATA y SED.</li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- GRÁFICAS INTERACTIVAS -->
+    <section class="charts-panel">
+      <div class="chart-box">
+        <h3>Evolución Mensual: Equipos Activos Únicos y Pico Diario (Marzo – Diciembre 2026)</h3>
+        <div style="height: 240px;">
+          <canvas id="monthlyPcsChart"></canvas>
+        </div>
+      </div>
+      <div class="chart-box">
+        <h3>Promedio Diario por Equipo Activo (Horas/Día: Uso Local vs. Compu Virtual)</h3>
+        <div style="height: 240px;">
+          <canvas id="monthlyHoursChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- FICHAS MENSUALES (MARZO A DICIEMBRE 2026) -->
+    <div class="section-title">
+      <span>Evolución Mes a Mes — Proyecto Bogotá (Marzo a Diciembre 2026)</span>
+      <span class="sub-note">Regla de medición: Prom. Horas/Día = Horas Totales ÷ Días-Máquina Activos</span>
+    </div>
+
+    <div class="monthly-grid">
+
+      <div class="mini-ficha">
+        <div class="mini-ficha-hdr">
+          <div class="wlabel">Mes 1 • Piloto</div>
+          <div class="wdates">Marzo 2026</div>
+        </div>
+        <div class="mini-stats">
+          <div class="mini-stat"><div class="v">4</div><div class="k">IED Activas</div></div>
+          <div class="mini-stat"><div class="v">29</div><div class="k">PCs Únicos</div></div>
+          <div class="mini-stat"><div class="v">5,0 h/d</div><div class="k">Prom. Diario</div></div>
+          <div class="mini-stat"><div class="v">247 h</div><div class="k">Horas Mes</div></div>
+        </div>
+        <div class="mini-split-pill"><span>Local: 96,3%</span><span class="vm">VDI: 3,7%</span></div>
+        <div class="mini-notes">Primeras 4 IED activadas (26–27 Mar) e inicio de capacitaciones piloto.</div>
+      </div>
+
+      <div class="mini-ficha">
+        <div class="mini-ficha-hdr">
+          <div class="wlabel">Mes 2 • Expansión</div>
+          <div class="wdates">Abril 2026</div>
+        </div>
+        <div class="mini-stats">
+          <div class="mini-stat"><div class="v">24</div><div class="k">IED Activas</div></div>
+          <div class="mini-stat"><div class="v">501</div><div class="k">PCs Únicos</div></div>
+          <div class="mini-stat"><div class="v">5,1 h/d</div><div class="k">Prom. Diario</div></div>
+          <div class="mini-stat"><div class="v">18.377 h</div><div class="k">Horas Mes</div></div>
+        </div>
+        <div class="mini-split-pill"><span>Local: 95,1%</span><span class="vm">VDI: 4,9%</span></div>
+        <div class="mini-notes">Despliegue masivo inicial (16 sedes nuevas) y 12 capacitaciones formales.</div>
+      </div>
+
+      <div class="mini-ficha">
+        <div class="mini-ficha-hdr">
+          <div class="wlabel">Mes 3 • Estabilidad</div>
+          <div class="wdates">Mayo 2026</div>
+        </div>
+        <div class="mini-stats">
+          <div class="mini-stat"><div class="v">30</div><div class="k">IED Activas</div></div>
+          <div class="mini-stat"><div class="v">557</div><div class="k">PCs Únicos</div></div>
+          <div class="mini-stat"><div class="v">5,7 h/d</div><div class="k">Prom. Diario</div></div>
+          <div class="mini-stat"><div class="v">29.327 h</div><div class="k">Horas Mes</div></div>
+        </div>
+        <div class="mini-split-pill"><span>Local: 100%</span><span class="vm">VDI: 0,0%</span></div>
+        <div class="mini-notes">Pico diario de 367 PCs; consolidación de uso pedagógico en entorno local.</div>
+      </div>
+
+      <div class="mini-ficha">
+        <div class="mini-ficha-hdr">
+          <div class="wlabel">Mes 4 • Receso 1.° Sem</div>
+          <div class="wdates">Junio 2026</div>
+        </div>
+        <div class="mini-stats">
+          <div class="mini-stat"><div class="v">33</div><div class="k">IED Activas</div></div>
+          <div class="mini-stat"><div class="v">559</div><div class="k">PCs Únicos</div></div>
+          <div class="mini-stat"><div class="v">5,1 h/d</div><div class="k">Prom. Diario</div></div>
+          <div class="mini-stat"><div class="v">19.854 h</div><div class="k">Horas Mes</div></div>
+        </div>
+        <div class="mini-split-pill"><span>Local: 100%</span><span class="vm">VDI: 0,0%</span></div>
+        <div class="mini-notes">Pico de 388 PCs previos al receso escolar de mitad de año.</div>
+      </div>
+
+      <div class="mini-ficha">
+        <div class="mini-ficha-hdr">
+          <div class="wlabel">Mes 5 • Reactivación</div>
+          <div class="wdates">Julio 2026</div>
+        </div>
+        <div class="mini-stats">
+          <div class="mini-stat"><div class="v">36</div><div class="k">IED Activas</div></div>
+          <div class="mini-stat"><div class="v">577</div><div class="k">PCs Únicos</div></div>
+          <div class="mini-stat"><div class="v">5,2 h/d</div><div class="k">Prom. Diario</div></div>
+          <div class="mini-stat"><div class="v">29.437 h</div><div class="k">Horas Mes</div></div>
+        </div>
+        <div class="mini-split-pill"><span>Local: 85,2%</span><span class="vm">VDI: 14,8%</span></div>
+        <div class="mini-notes">Regreso a clases 2.° semestre y adopción sostenida del Escritorio Virtual VDI.</div>
+      </div>
+
+      <div class="mini-ficha">
+        <div class="mini-ficha-hdr">
+          <div class="wlabel">Mes 6 • Escalamiento</div>
+          <div class="wdates">Agosto 2026</div>
+        </div>
+        <div class="mini-stats">
+          <div class="mini-stat"><div class="v">46</div><div class="k">IED Activas</div></div>
+          <div class="mini-stat"><div class="v">627</div><div class="k">PCs Únicos</div></div>
+          <div class="mini-stat"><div class="v">5,6 h/d</div><div class="k">Prom. Diario</div></div>
+          <div class="mini-stat"><div class="v">32.647 h</div><div class="k">Horas Mes</div></div>
+        </div>
+        <div class="mini-split-pill"><span>Local: 78,3%</span><span class="vm">VDI: 21,7%</span></div>
+        <div class="mini-notes">Máxima participación mensual de Compu Virtual VDI (21,7%) y 11 nuevas sedes.</div>
+      </div>
+
+      <div class="mini-ficha peak">
+        <div class="mini-ficha-hdr">
+          <div class="wlabel">Mes 7 • Pico Histórico</div>
+          <div class="wdates">Septiembre 2026</div>
+        </div>
+        <div class="mini-stats">
+          <div class="mini-stat"><div class="v">49</div><div class="k">IED Activas</div></div>
+          <div class="mini-stat"><div class="v">681</div><div class="k">PCs Únicos</div></div>
+          <div class="mini-stat"><div class="v">6,1 h/d</div><div class="k">Prom. Diario</div></div>
+          <div class="mini-stat"><div class="v">47.476 h</div><div class="k">Horas Mes</div></div>
+        </div>
+        <div class="mini-split-pill"><span>Local: 84,8%</span><span class="vm">VDI: 15,2%</span></div>
+        <div class="mini-notes"><strong>Hito 1.001 equipos:</strong> récord de 49 IED activas y <strong>457 PCs en 1 día</strong> (15 Sep).</div>
+      </div>
+
+      <div class="mini-ficha peak">
+        <div class="mini-ficha-hdr">
+          <div class="wlabel">Mes 8 • Máxima Intensidad</div>
+          <div class="wdates">Octubre 2026</div>
+        </div>
+        <div class="mini-stats">
+          <div class="mini-stat"><div class="v">46</div><div class="k">IED Activas</div></div>
+          <div class="mini-stat"><div class="v">641</div><div class="k">PCs Únicos</div></div>
+          <div class="mini-stat"><div class="v">6,7 h/d</div><div class="k">Prom. Diario</div></div>
+          <div class="mini-stat"><div class="v">37.541 h</div><div class="k">Horas Mes</div></div>
+        </div>
+        <div class="mini-split-pill"><span>Local: 82,9%</span><span class="vm">VDI: 17,1%</span></div>
+        <div class="mini-notes">Mayor intensidad diaria del año (<strong>6,7 h/día</strong>) y ejecución del <strong>Webinar 1</strong> (1 Oct).</div>
+      </div>
+
+      <div class="mini-ficha">
+        <div class="mini-ficha-hdr">
+          <div class="wlabel">Mes 9 • Webinars y Cierre</div>
+          <div class="wdates">Noviembre 2026</div>
+        </div>
+        <div class="mini-stats">
+          <div class="mini-stat"><div class="v">44</div><div class="k">IED Activas</div></div>
+          <div class="mini-stat"><div class="v">570</div><div class="k">PCs Únicos</div></div>
+          <div class="mini-stat"><div class="v">5,6 h/d</div><div class="k">Prom. Diario</div></div>
+          <div class="mini-stat"><div class="v">22.150 h</div><div class="k">Horas Mes</div></div>
+        </div>
+        <div class="mini-split-pill"><span>Local: 84,1%</span><span class="vm">VDI: 15,9%</span></div>
+        <div class="mini-notes">Webinars 2 y 3 ejecutados (5 y 19 Nov), 72 soportes cerrados y cierre escolar.</div>
+      </div>
+
+      <div class="mini-ficha">
+        <div class="mini-ficha-hdr">
+          <div class="wlabel">Mes 10 • Corte 4 Dic</div>
+          <div class="wdates">Diciembre 2026*</div>
+        </div>
+        <div class="mini-stats">
+          <div class="mini-stat"><div class="v">15</div><div class="k">IED Activas</div></div>
+          <div class="mini-stat"><div class="v">29</div><div class="k">PCs Únicos</div></div>
+          <div class="mini-stat"><div class="v">5,4 h/d</div><div class="k">Prom. Diario</div></div>
+          <div class="mini-stat"><div class="v">184 h</div><div class="k">Horas Corte</div></div>
+        </div>
+        <div class="mini-split-pill"><span>Local: 91,0%</span><span class="vm">VDI: 9,0%</span></div>
+        <div class="mini-notes">Inicio de receso escolar distrital; uso puntual administrativo y docente (1–4 Dic).</div>
+      </div>
+
+    </div>
+
+    <!-- EVOLUCIÓN SEMANAL DE CIERRE (NOVIEMBRE - DICIEMBRE 2026) -->
+    <div class="section-title">
+      <span>Detalle Semana a Semana — Cierre de Año Escolar (Noviembre y Diciembre 2026)</span>
+      <span class="sub-note">Trazabilidad semanal verificada en API org=28</span>
+    </div>
+
+    <div class="weekly-grid">
+
+      <div class="mini-ficha">
+        <div class="mini-ficha-hdr">
+          <div class="wlabel">Semana 1 • Noviembre</div>
+          <div class="wdates">02 al 08 de Nov 2026</div>
+        </div>
+        <div class="mini-stats">
+          <div class="mini-stat"><div class="v">41</div><div class="k">IED Activas</div></div>
+          <div class="mini-stat"><div class="v">497</div><div class="k">PCs Encendidos</div></div>
+          <div class="mini-stat"><div class="v">5,7 h/d</div><div class="k">Prom. Diario</div></div>
+          <div class="mini-stat"><div class="v">8.599 h</div><div class="k">Horas Sem.</div></div>
+        </div>
+        <div class="mini-split-pill"><span>Local: 81,5%</span><span class="vm">VDI: 18,5%</span></div>
+        <div class="mini-notes">Webinar 2 Scratch (5 Nov) y 1 soporte en sitio (Moralba Suroriental).</div>
+      </div>
+
+      <div class="mini-ficha">
+        <div class="mini-ficha-hdr">
+          <div class="wlabel">Semana 2 • Noviembre</div>
+          <div class="wdates">09 al 15 de Nov 2026</div>
+        </div>
+        <div class="mini-stats">
+          <div class="mini-stat"><div class="v">42</div><div class="k">IED Activas</div></div>
+          <div class="mini-stat"><div class="v">484</div><div class="k">PCs Encendidos</div></div>
+          <div class="mini-stat"><div class="v">5,5 h/d</div><div class="k">Prom. Diario</div></div>
+          <div class="mini-stat"><div class="v">7.881 h</div><div class="k">Horas Sem.</div></div>
+        </div>
+        <div class="mini-split-pill"><span>Local: 83,5%</span><span class="vm">VDI: 16,5%</span></div>
+        <div class="mini-notes">Operación estable sin incidencias técnicas; consolidación del Entregable E4.</div>
+      </div>
+
+      <div class="mini-ficha">
+        <div class="mini-ficha-hdr">
+          <div class="wlabel">Semana 3 • Noviembre</div>
+          <div class="wdates">16 al 22 de Nov 2026</div>
+        </div>
+        <div class="mini-stats">
+          <div class="mini-stat"><div class="v">34</div><div class="k">IED Activas</div></div>
+          <div class="mini-stat"><div class="v">321</div><div class="k">PCs Encendidos</div></div>
+          <div class="mini-stat"><div class="v">5,5 h/d</div><div class="k">Prom. Diario</div></div>
+          <div class="mini-stat"><div class="v">3.829 h</div><div class="k">Horas Sem.</div></div>
+        </div>
+        <div class="mini-split-pill"><span>Local: 89,0%</span><span class="vm">VDI: 11,0%</span></div>
+        <div class="mini-notes">Webinar 3 MakeCode Arcade (19 Nov) y soporte GCompris en Carlos Arango Vélez.</div>
+      </div>
+
+      <div class="mini-ficha">
+        <div class="mini-ficha-hdr">
+          <div class="wlabel">Semana 4 • Noviembre</div>
+          <div class="wdates">23 al 29 de Nov 2026</div>
+        </div>
+        <div class="mini-stats">
+          <div class="mini-stat"><div class="v">26</div><div class="k">IED Activas</div></div>
+          <div class="mini-stat"><div class="v">168</div><div class="k">PCs Encendidos</div></div>
+          <div class="mini-stat"><div class="v">6,1 h/d</div><div class="k">Prom. Diario</div></div>
+          <div class="mini-stat"><div class="v">1.809 h</div><div class="k">Horas Sem.</div></div>
+        </div>
+        <div class="mini-split-pill"><span>Local: 88,1%</span><span class="vm">VDI: 11,9%</span></div>
+        <div class="mini-notes">Soporte #72 en Santa Lucía (24 Nov) y entrega del documento E4 ajustado a ÁGATA.</div>
+      </div>
+
+      <div class="mini-ficha">
+        <div class="mini-ficha-hdr">
+          <div class="wlabel">Semana 1 • Diciembre</div>
+          <div class="wdates">30 Nov al 04 Dic 2026</div>
+        </div>
+        <div class="mini-stats">
+          <div class="mini-stat"><div class="v">19</div><div class="k">IED Activas</div></div>
+          <div class="mini-stat"><div class="v">40</div><div class="k">PCs Encendidos</div></div>
+          <div class="mini-stat"><div class="v">4,7 h/d</div><div class="k">Prom. Diario</div></div>
+          <div class="mini-stat"><div class="v">216 h</div><div class="k">Horas Sem.</div></div>
+        </div>
+        <div class="mini-split-pill"><span>Local: 92,4%</span><span class="vm">VDI: 7,6%</span></div>
+        <div class="mini-notes">Encuesta de cierre docente, capacitaciones módulo Nube y receso escolar.</div>
+      </div>
+
+    </div>
+
+    <footer class="footer-inst">
+      <div><strong>Proyecto ReNube — Secretaría de Educación del Distrito • ÁGATA • Qinaya S.A.S.</strong></div>
+      <div>Para filtrar la telemetría por rango de fechas personalizado y consultar el detalle institución por institución, visite el <a href="Dashboard_Proyecto_SED_Bogota_Qinaya.html">Dashboard Interactivo de Analítica SED Bogotá</a>.</div>
+    </footer>
+
+  </div>
+
+  <script>
+    const labels = ['Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic*'];
+    Chart.defaults.font.family = "'Plus Jakarta Sans', sans-serif";
+
+    new Chart(document.getElementById('monthlyPcsChart'), {
+      type: 'bar',
+      data: {
+        labels,
+        datasets: [
+          {
+            label: 'Equipos Únicos Activos',
+            data: [29, 501, 557, 559, 577, 627, 681, 641, 570, 29],
+            backgroundColor: 'rgba(29, 78, 216, 0.85)',
+            borderRadius: 6,
+            order: 2
+          },
+          {
+            type: 'line',
+            label: 'Pico Diario (PCs en 1 día)',
+            data: [26, 268, 367, 388, 356, 384, 457, 400, 388, 18],
+            borderColor: '#ea580c',
+            backgroundColor: '#ea580c',
+            borderWidth: 2.5,
+            pointRadius: 4,
+            tension: 0.25,
+            order: 1
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } } },
+        scales: {
+          y: { beginAtZero: true, grid: { color: '#e2e8f0' } },
+          x: { grid: { display: false } }
+        }
+      }
+    });
+
+    new Chart(document.getElementById('monthlyHoursChart'), {
+      type: 'bar',
+      data: {
+        labels,
+        datasets: [
+          {
+            label: 'Uso Local (h/día)',
+            data: [4.8, 4.8, 5.7, 5.1, 4.4, 4.4, 5.2, 5.6, 4.7, 4.9],
+            backgroundColor: '#0c2d57',
+            borderRadius: 4
+          },
+          {
+            label: 'Compu Virtual VDI (h/día)',
+            data: [0.2, 0.3, 0.0, 0.0, 0.8, 1.2, 0.9, 1.1, 0.9, 0.5],
+            backgroundColor: '#38bdf8',
+            borderRadius: 4
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } } },
+        scales: {
+          x: { stacked: true, grid: { display: false } },
+          y: { stacked: true, beginAtZero: true, max: 8, title: { display: true, text: 'Horas / Día', font: { size: 11 } }, grid: { color: '#e2e8f0' } }
+        }
+      }
+    });
+  </script>
+</body>
+</html>
