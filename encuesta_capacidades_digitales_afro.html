@@ -1,0 +1,1793 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Capacidades Digitales · Comunidad Afro de Cali | Qinaya & Alcaldía de Santiago de Cali</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #f6f4ef;
+      --bg-card: #ffffff;
+      --ink-primary: #17233a;
+      --ink-secondary: #4a5568;
+      --ink-muted: #718096;
+      --navy: #162a4c;
+      --navy-light: #244070;
+      --gold: #d98a12;
+      --gold-soft: #fff7e6;
+      --gold-border: #f3d28f;
+      --teal: #0f766e;
+      --teal-soft: #ecfdf5;
+      --teal-border: #99f6e4;
+      --coral: #d9483b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --focus-ring: rgba(22, 42, 76, 0.16);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-card: 0 10px 30px -12px rgba(22, 42, 76, 0.12), 0 2px 6px rgba(22, 42, 76, 0.04);
+      --shadow-sm: 0 2px 8px rgba(22, 42, 76, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-page);
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(217, 138, 18, 0.08), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(15, 118, 110, 0.08), transparent 38%);
+      color: var(--ink-primary);
+      line-height: 1.55;
+      min-height: 100vh;
+      padding-bottom: 48px;
+    }
+
+    /* Franja superior multicolor (identidad caleña + Qinaya) */
+    .top-accent-bar {
+      height: 6px;
+      width: 100%;
+      background: linear-gradient(90deg, #162a4c 0%, #0f766e 28%, #e8a317 55%, #d9483b 80%, #7c3aed 100%);
+      position: sticky;
+      top: 0;
+      z-index: 60;
+    }
+
+    /* Barra de progreso pegajosa */
+    .progress-sticky {
+      position: sticky;
+      top: 6px;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+      padding: 8px 16px;
+    }
+
+    .progress-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 8px;
+      background: #e9edf3;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 8%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--teal), var(--gold));
+      transition: width 0.35s ease;
+    }
+
+    .progress-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--navy);
+      white-space: nowrap;
+    }
+
+    /* Contenedor principal */
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 18px 14px 32px;
+    }
+
+    /* Tarjeta de cabecera con logos */
+    .brand-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      margin-bottom: 18px;
+      border: 1px solid rgba(226, 232, 240, 0.9);
+    }
+
+    .logos-bar {
+      background: #ffffff;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid #eef2f6;
+    }
+
+    .logo-slot {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-alcaldia {
+      height: 54px;
+      max-width: 240px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .logo-qinaya {
+      height: 44px;
+      max-width: 175px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .logos-divider {
+      width: 1px;
+      height: 40px;
+      background: #e2e8f0;
+    }
+
+    /* Hero de bienvenida */
+    .hero {
+      background: linear-gradient(135deg, #162a4c 0%, #1d3a68 58%, #0f5f5a 100%);
+      color: #ffffff;
+      padding: 28px 24px 26px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      right: -50px;
+      bottom: -60px;
+      width: 210px;
+      height: 210px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(232, 163, 23, 0.25) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #fde68a;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.42rem, 4.4vw, 1.95rem);
+      font-weight: 800;
+      line-height: 1.22;
+      margin-bottom: 14px;
+      letter-spacing: -0.02em;
+      position: relative;
+      z-index: 1;
+    }
+
+    .welcome-box {
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-left: 4px solid #f5b942;
+      border-radius: 12px;
+      padding: 15px 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .welcome-box p {
+      font-size: 0.95rem;
+      color: rgba(255, 255, 255, 0.95);
+      line-height: 1.6;
+    }
+
+    .welcome-box p + p {
+      margin-top: 8px;
+    }
+
+    .welcome-highlight {
+      color: #fde68a;
+      font-weight: 700;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      margin-top: 16px;
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.86);
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Secciones del formulario */
+    .form-section {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      padding: 24px 22px;
+      margin-bottom: 18px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #eef2f6;
+    }
+
+    .section-num {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--navy), var(--navy-light));
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(22, 42, 76, 0.22);
+    }
+
+    .section-num.teal {
+      background: linear-gradient(135deg, #0f766e, #0d9488);
+    }
+
+    .section-num.gold {
+      background: linear-gradient(135deg, #c27803, #e8a317);
+    }
+
+    .section-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.25;
+    }
+
+    .section-desc {
+      font-size: 0.87rem;
+      color: var(--ink-muted);
+      margin-top: 3px;
+    }
+
+    /* Grid de campos */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .field {
+      margin-bottom: 18px;
+    }
+
+    .field:last-child {
+      margin-bottom: 0;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin-bottom: 7px;
+    }
+
+    .req {
+      color: var(--coral);
+      margin-left: 3px;
+    }
+
+    .optional-tag {
+      font-weight: 500;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      margin-left: 4px;
+    }
+
+    .field-hint {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      margin-top: -3px;
+      margin-bottom: 9px;
+    }
+
+    /* Inputs */
+    .input-text,
+    .textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 1rem;
+      color: var(--ink-primary);
+      background: #fafbfc;
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 13px 14px;
+      transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+      outline: none;
+    }
+
+    .input-text:focus,
+    .textarea:focus {
+      background: #ffffff;
+      border-color: var(--navy);
+      box-shadow: 0 0 0 4px var(--focus-ring);
+    }
+
+    .input-text::placeholder,
+    .textarea::placeholder {
+      color: #94a3b8;
+    }
+
+    .textarea {
+      min-height: 98px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    /* Opciones táctiles (Radio y Checkbox tipo tarjeta) */
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .options-grid.cols-2 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .options-grid.cols-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .choice-card {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 14px;
+      background: #fafbfc;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: all 0.18s ease;
+      user-select: none;
+    }
+
+    .choice-card:hover {
+      border-color: #94a3b8;
+      background: #ffffff;
+    }
+
+    .choice-card input {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+      pointer-events: none;
+    }
+
+    .choice-indicator {
+      width: 21px;
+      height: 21px;
+      border-radius: 50%;
+      border: 2px solid #94a3b8;
+      background: #ffffff;
+      flex-shrink: 0;
+      margin-top: 1px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.18s ease;
+    }
+
+    .choice-card.is-checkbox .choice-indicator {
+      border-radius: 6px;
+    }
+
+    .choice-card.selected {
+      background: #f0f7ff;
+      border-color: var(--navy);
+      box-shadow: 0 3px 10px rgba(22, 42, 76, 0.09);
+    }
+
+    .choice-card.selected .choice-indicator {
+      border-color: var(--navy);
+      background: var(--navy);
+    }
+
+    .choice-card.selected .choice-indicator::after {
+      content: '';
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #ffffff;
+    }
+
+    .choice-card.is-checkbox.selected .choice-indicator::after {
+      width: 11px;
+      height: 6px;
+      border-radius: 0;
+      background: transparent;
+      border-left: 2.3px solid #ffffff;
+      border-bottom: 2.3px solid #ffffff;
+      transform: rotate(-45deg) translate(1px, -1px);
+    }
+
+    .choice-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .choice-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      display: block;
+      line-height: 1.3;
+    }
+
+    .choice-sub {
+      font-size: 0.82rem;
+      color: var(--ink-secondary);
+      display: block;
+      margin-top: 3px;
+      line-height: 1.4;
+    }
+
+    /* Ayuda visual RCA vs HDMI */
+    .visual-helper {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+      padding: 8px 10px;
+      background: #ffffff;
+      border: 1px dashed #cbd5e1;
+      border-radius: 10px;
+    }
+
+    .rca-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .rca-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2.5px solid #334155;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .rca-dot::after {
+      content: '';
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #1e293b;
+    }
+
+    .rca-yellow { background: #facc15; }
+    .rca-white { background: #f8fafc; }
+    .rca-red { background: #ef4444; }
+
+    .hdmi-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 20px;
+      background: #1e293b;
+      border-radius: 4px;
+      clip-path: polygon(0 0, 100% 0, 100% 65%, 86% 100%, 14% 100%, 0 65%);
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .hdmi-icon::after {
+      content: '';
+      width: 28px;
+      height: 4px;
+      background: #fbbf24;
+      border-radius: 2px;
+    }
+
+    .visual-caption {
+      font-size: 0.77rem;
+      color: var(--ink-muted);
+      line-height: 1.3;
+    }
+
+    /* Bloques condicionales */
+    .conditional-block {
+      margin-top: 16px;
+      padding: 18px 16px;
+      background: #f8fafc;
+      border: 1px solid #dbe4f0;
+      border-left: 4px solid var(--teal);
+      border-radius: var(--radius-md);
+      display: none;
+      animation: fadeSlideIn 0.28s ease;
+    }
+
+    .conditional-block.gold-accent {
+      border-left-color: var(--gold);
+      background: #fffdf7;
+      border-color: #f3e2bc;
+    }
+
+    .conditional-block.visible {
+      display: block;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Autorización de datos */
+    .consent-card {
+      background: var(--gold-soft);
+      border: 1.5px solid var(--gold-border);
+      border-radius: var(--radius-md);
+      padding: 15px 16px;
+      margin-bottom: 18px;
+    }
+
+    .consent-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+      font-size: 0.87rem;
+      color: var(--ink-primary);
+      line-height: 1.5;
+    }
+
+    .consent-label input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--navy);
+      flex-shrink: 0;
+      margin-top: 2px;
+      cursor: pointer;
+    }
+
+    /* Errores */
+    .field-error-msg {
+      display: none;
+      margin-top: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--coral);
+    }
+
+    .has-error .field-error-msg {
+      display: block;
+    }
+
+    .has-error .input-text,
+    .has-error .textarea {
+      border-color: var(--coral);
+      background: #fff8f8;
+    }
+
+    .has-error .options-grid {
+      padding: 6px;
+      border-radius: var(--radius-md);
+      background: #fff5f5;
+      border: 1px dashed #fca5a5;
+    }
+
+    /* Botón enviar */
+    .submit-area {
+      text-align: center;
+    }
+
+    .btn-submit {
+      width: 100%;
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 16px 24px;
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #ffffff;
+      background: linear-gradient(135deg, #162a4c 0%, #0f766e 100%);
+      box-shadow: 0 10px 22px -6px rgba(15, 118, 110, 0.45);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn-submit:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 26px -6px rgba(15, 118, 110, 0.52);
+    }
+
+    .btn-submit:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border: 2.5px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #ffffff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: none;
+    }
+
+    .btn-submit.loading .spinner {
+      display: inline-block;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .status-banner {
+      display: none;
+      margin-top: 14px;
+      padding: 13px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-align: left;
+    }
+
+    .status-banner.error {
+      display: block;
+      background: #fef2f2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+    }
+
+    /* Pantalla de agradecimiento */
+    .success-card {
+      display: none;
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      padding: 36px 24px;
+      text-align: center;
+      animation: fadeSlideIn 0.35s ease;
+    }
+
+    .success-card.visible {
+      display: block;
+    }
+
+    .success-icon {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: var(--teal-soft);
+      border: 2px solid var(--teal-border);
+      color: var(--teal);
+      margin: 0 auto 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .success-card h2 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .success-card p {
+      font-size: 0.98rem;
+      color: var(--ink-secondary);
+      max-width: 500px;
+      margin: 0 auto 14px;
+    }
+
+    .demo-notice {
+      display: none;
+      margin: 16px auto 20px;
+      max-width: 520px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.82rem;
+      color: #854d0e;
+    }
+
+    .demo-notice.visible {
+      display: block;
+    }
+
+    .btn-secondary {
+      margin-top: 8px;
+      background: #ffffff;
+      color: var(--navy);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 11px 20px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background: #f8fafc;
+      border-color: var(--navy);
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      margin-top: 22px;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      padding: 0 12px;
+    }
+
+    /* Responsive móvil */
+    @media (max-width: 600px) {
+      .container {
+        padding: 12px 10px 28px;
+      }
+
+      .logos-bar {
+        justify-content: center;
+        padding: 14px 16px;
+        gap: 14px;
+      }
+
+      .logos-divider {
+        display: none;
+      }
+
+      .logo-alcaldia {
+        height: 44px;
+        max-width: 210px;
+      }
+
+      .logo-qinaya {
+        height: 36px;
+        max-width: 145px;
+      }
+
+      .hero {
+        padding: 22px 18px 20px;
+      }
+
+      .form-section {
+        padding: 20px 16px;
+        border-radius: 16px;
+      }
+
+      .grid-2,
+      .options-grid.cols-2,
+      .options-grid.cols-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .conditional-block {
+        padding: 15px 13px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-accent-bar"></div>
+
+  <!-- Barra de progreso -->
+  <div class="progress-sticky" id="progressBarWrap">
+    <div class="progress-inner">
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <span class="progress-label" id="progressText">Inicio · 0%</span>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- Cabecera institucional + Bienvenida -->
+    <header class="brand-card">
+      <div class="logos-bar">
+        <div class="logo-slot">
+          <img
+            src="logoalcaldia%20de%20cali%20bienestarsocial.png"
+            alt="Alcaldía de Santiago de Cali - Secretaría de Bienestar Social"
+            class="logo-alcaldia"
+          />
+        </div>
+        <div class="logos-divider" aria-hidden="true"></div>
+        <div class="logo-slot">
+          <img
+            src="logo_transparent.png"
+            alt="Qinaya"
+            class="logo-qinaya"
+          />
+        </div>
+      </div>
+
+      <div class="hero">
+        <span class="hero-badge">✦ Inclusión Digital · Santiago de Cali</span>
+        <h1>Queremos conocer las capacidades digitales de nuestra comunidad Afro</h1>
+
+        <div class="welcome-box">
+          <p>
+            <strong>¡Hola! Gracias por regalarnos unos minutos de tu tiempo.</strong>
+            Desde la alianza entre la <strong>Alcaldía de Santiago de Cali</strong> y <strong>Qinaya</strong>,
+            estamos escuchando a las familias y líderes de nuestra comunidad afro para conocer cómo acceden hoy
+            a la tecnología en sus hogares.
+          </p>
+          <p>
+            <span class="welcome-highlight">Llenar esta breve encuesta te puede traer beneficios:</span>
+            tus respuestas nos ayudarán a identificar necesidades reales y priorizar la entrega de herramientas
+            tecnológicas que fortalezcan el estudio, el trabajo y los sueños de tu hogar.
+          </p>
+        </div>
+
+        <div class="hero-meta">
+          <span>⏱️ Toma solo 2 a 3 minutos</span>
+          <span>🔒 Tus datos están protegidos</span>
+          <span>📱 Fácil de responder desde tu celular</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Formulario -->
+    <form id="encuestaForm" novalidate>
+      <!-- SECCIÓN 1: DATOS PERSONALES -->
+      <section class="form-section" data-section="1">
+        <div class="section-header">
+          <div class="section-num">1</div>
+          <div>
+            <h2 class="section-title">Tus datos de contacto</h2>
+            <p class="section-desc">Para poder comunicarnos contigo si resultas beneficiado(a).</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field" id="wrap-nombres">
+            <label class="field-label" for="nombres">Nombres <span class="req">*</span></label>
+            <input
+              type="text"
+              id="nombres"
+              name="nombres"
+              class="input-text"
+              placeholder="Ej. María Fernanda"
+              autocomplete="given-name"
+              required
+            />
+            <span class="field-error-msg">Por favor escribe tus nombres.</span>
+          </div>
+
+          <div class="field" id="wrap-apellidos">
+            <label class="field-label" for="apellidos">Apellidos <span class="req">*</span></label>
+            <input
+              type="text"
+              id="apellidos"
+              name="apellidos"
+              class="input-text"
+              placeholder="Ej. Riascos Grueso"
+              autocomplete="family-name"
+              required
+            />
+            <span class="field-error-msg">Por favor escribe tus apellidos.</span>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field" id="wrap-telefono">
+            <label class="field-label" for="telefono">Teléfono / WhatsApp <span class="req">*</span></label>
+            <input
+              type="tel"
+              id="telefono"
+              name="telefono"
+              class="input-text"
+              placeholder="Ej. 315 123 4567"
+              inputmode="tel"
+              autocomplete="tel"
+              required
+            />
+            <span class="field-error-msg">Por favor ingresa un número de teléfono válido.</span>
+          </div>
+
+          <div class="field" id="wrap-correo">
+            <label class="field-label" for="correo">
+              Correo electrónico <span class="optional-tag">(si tienes)</span>
+            </label>
+            <input
+              type="email"
+              id="correo"
+              name="correo"
+              class="input-text"
+              placeholder="Ej. maria@correo.com"
+              autocomplete="email"
+            />
+            <span class="field-error-msg">El correo no parece válido. Revísalo o déjalo vacío si no tienes.</span>
+          </div>
+        </div>
+
+        <div class="field" id="wrap-organizacion">
+          <span class="field-label">¿Perteneces a alguna organización comunitaria, fundación o colectivo? <span class="req">*</span></span>
+          <div class="options-grid cols-2">
+            <label class="choice-card">
+              <input type="radio" name="pertenece_organizacion" value="Sí" required />
+              <span class="choice-indicator"></span>
+              <span class="choice-content">
+                <span class="choice-title">Sí pertenezco</span>
+                <span class="choice-sub">Hago parte de una organización o grupo</span>
+              </span>
+            </label>
+
+            <label class="choice-card">
+              <input type="radio" name="pertenece_organizacion" value="No" required />
+              <span class="choice-indicator"></span>
+              <span class="choice-content">
+                <span class="choice-title">No pertenezco</span>
+                <span class="choice-sub">Participo de manera independiente</span>
+              </span>
+            </label>
+          </div>
+          <span class="field-error-msg">Por favor indícanos si perteneces a alguna organización.</span>
+
+          <!-- Condicional: Nombre de la organización -->
+          <div class="conditional-block" id="bloque-organizacion">
+            <div class="field" id="wrap-nombre-organizacion">
+              <label class="field-label" for="nombre_organizacion">
+                ¿Cuál es el nombre de la organización? <span class="req">*</span>
+              </label>
+              <input
+                type="text"
+                id="nombre_organizacion"
+                name="nombre_organizacion"
+                class="input-text"
+                placeholder="Escribe el nombre de la organización, fundación o consejo comunitario"
+              />
+              <span class="field-error-msg">Por favor escribe el nombre de tu organización.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 2: TELEVISOR EN CASA -->
+      <section class="form-section" data-section="2">
+        <div class="section-header">
+          <div class="section-num teal">2</div>
+          <div>
+            <h2 class="section-title">Televisor en tu hogar</h2>
+            <p class="section-desc">
+              Queremos saber si cuentas con un televisor que pueda servir como pantalla de computador.
+            </p>
+          </div>
+        </div>
+
+        <div class="field" id="wrap-tiene-tv">
+          <span class="field-label">¿Tienes televisor en tu casa? <span class="req">*</span></span>
+          <div class="options-grid cols-2">
+            <label class="choice-card">
+              <input type="radio" name="tiene_tv" value="Sí" required />
+              <span class="choice-indicator"></span>
+              <span class="choice-content">
+                <span class="choice-title">Sí, tengo televisor</span>
+              </span>
+            </label>
+
+            <label class="choice-card">
+              <input type="radio" name="tiene_tv" value="No" required />
+              <span class="choice-indicator"></span>
+              <span class="choice-content">
+                <span class="choice-title">No tengo televisor</span>
+              </span>
+            </label>
+          </div>
+          <span class="field-error-msg">Por favor selecciona si tienes televisor en casa.</span>
+        </div>
+
+        <!-- Bloque condicional si tiene TV -->
+        <div class="conditional-block" id="bloque-tv">
+          <!-- Tipo de televisor -->
+          <div class="field" id="wrap-tipo-tv">
+            <span class="field-label">¿Qué tipo de televisor tienes? <span class="req">*</span></span>
+            <span class="field-hint">Mira las entradas en la parte de atrás o al lado de tu televisor:</span>
+
+            <div class="options-grid">
+              <label class="choice-card">
+                <input type="radio" name="tipo_tv" value="Antiguo con cables RCA (amarillo, blanco y rojo)" />
+                <span class="choice-indicator"></span>
+                <span class="choice-content">
+                  <span class="choice-title">Antiguo (cables RCA de colores)</span>
+                  <span class="choice-sub">Tiene entradas redondas de "bananas" amarillo, blanco y rojo para conectar dispositivos.</span>
+                  <div class="visual-helper">
+                    <div class="rca-dots" aria-hidden="true">
+                      <span class="rca-dot rca-yellow"></span>
+                      <span class="rca-dot rca-white"></span>
+                      <span class="rca-dot rca-red"></span>
+                    </div>
+                    <span class="visual-caption">Conectores redondos amarillo, blanco y rojo (RCA)</span>
+                  </div>
+                </span>
+              </label>
+
+              <label class="choice-card">
+                <input type="radio" name="tipo_tv" value="Nuevo / Moderno con entrada HDMI" />
+                <span class="choice-indicator"></span>
+                <span class="choice-content">
+                  <span class="choice-title">Nuevo / Pantalla plana (con entrada HDMI)</span>
+                  <span class="choice-sub">Televisor más reciente que tiene puerto plano alargado llamado HDMI.</span>
+                  <div class="visual-helper">
+                    <span class="hdmi-icon" aria-hidden="true"></span>
+                    <span class="visual-caption">Entrada plana rectangular tipo HDMI</span>
+                  </div>
+                </span>
+              </label>
+
+              <label class="choice-card">
+                <input type="radio" name="tipo_tv" value="No estoy seguro(a)" />
+                <span class="choice-indicator"></span>
+                <span class="choice-content">
+                  <span class="choice-title">No estoy seguro(a)</span>
+                  <span class="choice-sub">No conozco qué tipo de entradas tiene mi televisor.</span>
+                </span>
+              </label>
+            </div>
+            <span class="field-error-msg">Por favor indícanos qué tipo de televisor tienes.</span>
+          </div>
+
+          <!-- Quiénes usan el TV -->
+          <div class="field" id="wrap-quienes-tv">
+            <span class="field-label">¿Quiénes usan el televisor en tu casa? <span class="req">*</span></span>
+            <span class="field-hint">Puedes marcar varias opciones:</span>
+
+            <div class="options-grid cols-2">
+              <label class="choice-card is-checkbox">
+                <input type="checkbox" name="quienes_usan_tv" value="Yo" />
+                <span class="choice-indicator"></span>
+                <span class="choice-content"><span class="choice-title">Yo</span></span>
+              </label>
+
+              <label class="choice-card is-checkbox">
+                <input type="checkbox" name="quienes_usan_tv" value="Hijos / Niños o jóvenes" />
+                <span class="choice-indicator"></span>
+                <span class="choice-content"><span class="choice-title">Hijos / Niños o jóvenes</span></span>
+              </label>
+
+              <label class="choice-card is-checkbox">
+                <input type="checkbox" name="quienes_usan_tv" value="Pareja" />
+                <span class="choice-indicator"></span>
+                <span class="choice-content"><span class="choice-title">Mi pareja</span></span>
+              </label>
+
+              <label class="choice-card is-checkbox">
+                <input type="checkbox" name="quienes_usan_tv" value="Padres / Adultos mayores" />
+                <span class="choice-indicator"></span>
+                <span class="choice-content"><span class="choice-title">Padres / Adultos mayores</span></span>
+              </label>
+
+              <label class="choice-card is-checkbox">
+                <input type="checkbox" name="quienes_usan_tv" value="Toda la familia" />
+                <span class="choice-indicator"></span>
+                <span class="choice-content"><span class="choice-title">Toda la familia</span></span>
+              </label>
+
+              <label class="choice-card is-checkbox">
+                <input type="checkbox" name="quienes_usan_tv" value="Otros familiares" />
+                <span class="choice-indicator"></span>
+                <span class="choice-content"><span class="choice-title">Otros familiares</span></span>
+              </label>
+            </div>
+            <span class="field-error-msg">Por favor marca al menos una opción sobre quiénes usan el televisor.</span>
+          </div>
+
+          <!-- ¿Lo usarían como pantalla de computador? -->
+          <div class="field" id="wrap-tv-como-pc">
+            <span class="field-label">¿Lo usarían como pantalla de computador a ciertas horas del día? <span class="req">*</span></span>
+            <div class="options-grid cols-3">
+              <label class="choice-card">
+                <input type="radio" name="tv_como_pc" value="Sí, sin problema" />
+                <span class="choice-indicator"></span>
+                <span class="choice-content">
+                  <span class="choice-title">Sí, sin problema</span>
+                </span>
+              </label>
+
+              <label class="choice-card">
+                <input type="radio" name="tv_como_pc" value="Sí, en ciertos horarios" />
+                <span class="choice-indicator"></span>
+                <span class="choice-content">
+                  <span class="choice-title">Sí, en ciertos horarios</span>
+                </span>
+              </label>
+
+              <label class="choice-card">
+                <input type="radio" name="tv_como_pc" value="No sería posible" />
+                <span class="choice-indicator"></span>
+                <span class="choice-content">
+                  <span class="choice-title">No sería posible</span>
+                </span>
+              </label>
+            </div>
+            <span class="field-error-msg">Por favor selecciona una opción.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 3: COMPUTADOR EN CASA -->
+      <section class="form-section" data-section="3">
+        <div class="section-header">
+          <div class="section-num gold">3</div>
+          <div>
+            <h2 class="section-title">Computador y acceso digital</h2>
+            <p class="section-desc">
+              Cuéntanos si tienes computador en casa, cómo funciona y qué necesitas hacer con él.
+            </p>
+          </div>
+        </div>
+
+        <div class="field" id="wrap-tiene-pc">
+          <span class="field-label">¿Tienes computador en tu casa? <span class="req">*</span></span>
+          <div class="options-grid cols-3">
+            <label class="choice-card">
+              <input type="radio" name="tiene_pc" value="No" required />
+              <span class="choice-indicator"></span>
+              <span class="choice-content">
+                <span class="choice-title">No tengo</span>
+                <span class="choice-sub">Ninguno en casa</span>
+              </span>
+            </label>
+
+            <label class="choice-card">
+              <input type="radio" name="tiene_pc" value="Sí, tengo 1" required />
+              <span class="choice-indicator"></span>
+              <span class="choice-content">
+                <span class="choice-title">Sí, tengo 1</span>
+                <span class="choice-sub">Un computador</span>
+              </span>
+            </label>
+
+            <label class="choice-card">
+              <input type="radio" name="tiene_pc" value="Sí, tengo más de 1" required />
+              <span class="choice-indicator"></span>
+              <span class="choice-content">
+                <span class="choice-title">Sí, más de 1</span>
+                <span class="choice-sub">Dos o más equipos</span>
+              </span>
+            </label>
+          </div>
+          <span class="field-error-msg">Por favor indícanos si tienes computador en casa.</span>
+        </div>
+
+        <!-- Bloque condicional SI TIENE COMPUTADOR -->
+        <div class="conditional-block gold-accent" id="bloque-si-pc">
+          <div class="field" id="wrap-estado-pc">
+            <span class="field-label">¿Cómo caracterizas tu computador actualmente? <span class="req">*</span></span>
+            <div class="options-grid cols-2">
+              <label class="choice-card">
+                <input type="radio" name="estado_pc" value="Funciona muy bien" />
+                <span class="choice-indicator"></span>
+                <span class="choice-content">
+                  <span class="choice-title">Funciona muy bien</span>
+                  <span class="choice-sub">Rápido y sin fallas</span>
+                </span>
+              </label>
+
+              <label class="choice-card">
+                <input type="radio" name="estado_pc" value="Funciona bien" />
+                <span class="choice-indicator"></span>
+                <span class="choice-content">
+                  <span class="choice-title">Funciona bien</span>
+                  <span class="choice-sub">Cumple para tareas básicas</span>
+                </span>
+              </label>
+
+              <label class="choice-card">
+                <input type="radio" name="estado_pc" value="No funciona bien" />
+                <span class="choice-indicator"></span>
+                <span class="choice-content">
+                  <span class="choice-title">No funciona bien</span>
+                  <span class="choice-sub">Se traba, falla o tiene daños</span>
+                </span>
+              </label>
+
+              <label class="choice-card">
+                <input type="radio" name="estado_pc" value="Es muy viejo y lento" />
+                <span class="choice-indicator"></span>
+                <span class="choice-content">
+                  <span class="choice-title">Es muy viejo y lento</span>
+                  <span class="choice-sub">Tarda mucho o no abre programas actuales</span>
+                </span>
+              </label>
+            </div>
+            <span class="field-error-msg">Por favor selecciona cómo funciona tu computador.</span>
+          </div>
+
+          <div class="field" id="wrap-uso-pc">
+            <span class="field-label">¿Qué haces normalmente en tu computador? <span class="req">*</span></span>
+            <span class="field-hint">Marca las actividades que realizas con frecuencia y si quieres agrega más abajo:</span>
+
+            <div class="options-grid cols-2">
+              <label class="choice-card is-checkbox">
+                <input type="checkbox" name="uso_pc_opciones" value="Estudiar / Tareas escolares" />
+                <span class="choice-indicator"></span>
+                <span class="choice-content"><span class="choice-title">Estudiar / Tareas</span></span>
+              </label>
+
+              <label class="choice-card is-checkbox">
+                <input type="checkbox" name="uso_pc_opciones" value="Trabajo o negocio / emprendimiento" />
+                <span class="choice-indicator"></span>
+                <span class="choice-content"><span class="choice-title">Trabajo o emprendimiento</span></span>
+              </label>
+
+              <label class="choice-card is-checkbox">
+                <input type="checkbox" name="uso_pc_opciones" value="Cursos o capacitaciones virtuales" />
+                <span class="choice-indicator"></span>
+                <span class="choice-content"><span class="choice-title">Cursos virtuales</span></span>
+              </label>
+
+              <label class="choice-card is-checkbox">
+                <input type="checkbox" name="uso_pc_opciones" value="Trámites y consultas en internet" />
+                <span class="choice-indicator"></span>
+                <span class="choice-content"><span class="choice-title">Trámites y consultas</span></span>
+              </label>
+
+              <label class="choice-card is-checkbox">
+                <input type="checkbox" name="uso_pc_opciones" value="Documentos, hojas de cálculo y correos" />
+                <span class="choice-indicator"></span>
+                <span class="choice-content"><span class="choice-title">Documentos y correos</span></span>
+              </label>
+
+              <label class="choice-card is-checkbox">
+                <input type="checkbox" name="uso_pc_opciones" value="Redes sociales y entretenimiento" />
+                <span class="choice-indicator"></span>
+                <span class="choice-content"><span class="choice-title">Redes y entretenimiento</span></span>
+              </label>
+            </div>
+
+            <div style="margin-top: 12px;">
+              <label class="field-label" for="uso_pc_detalle" style="font-size: 0.86rem; font-weight: 600;">
+                ¿Quieres contarnos algo más sobre lo que haces en tu computador? <span class="optional-tag">(opcional)</span>
+              </label>
+              <textarea
+                id="uso_pc_detalle"
+                name="uso_pc_detalle"
+                class="textarea"
+                placeholder="Ej. Mis hijos hacen tareas del colegio, hago cotizaciones para mi negocio..."
+              ></textarea>
+            </div>
+            <span class="field-error-msg">Por favor marca al menos una actividad o descríbela en el cuadro de texto.</span>
+          </div>
+        </div>
+
+        <!-- Bloque condicional: QUÉ NO PUEDES HACER POR NO TENER COMPUTADOR -->
+        <div class="conditional-block" id="bloque-sin-pc">
+          <div class="field" id="wrap-no-puede-hacer">
+            <label class="field-label" for="no_puede_hacer_detalle" id="label-no-puede-hacer">
+              ¿Qué no puedes hacer hoy por no tener computador? <span class="req">*</span>
+            </label>
+            <span class="field-hint">Marca las situaciones que aplican en tu hogar y/o escríbenos con tus palabras:</span>
+
+            <div class="options-grid cols-2" style="margin-bottom: 12px;">
+              <label class="choice-card is-checkbox">
+                <input type="checkbox" name="no_puede_hacer_opciones" value="Hacer tareas escolares o estudiar virtualmente" />
+                <span class="choice-indicator"></span>
+                <span class="choice-content"><span class="choice-title">Tareas escolares / estudiar</span></span>
+              </label>
+
+              <label class="choice-card is-checkbox">
+                <input type="checkbox" name="no_puede_hacer_opciones" value="Emprender, llevar cuentas o hacer publicidad" />
+                <span class="choice-indicator"></span>
+                <span class="choice-content"><span class="choice-title">Impulsar mi emprendimiento</span></span>
+              </label>
+
+              <label class="choice-card is-checkbox">
+                <input type="checkbox" name="no_puede_hacer_opciones" value="Buscar empleo o hacer hoja de vida" />
+                <span class="choice-indicator"></span>
+                <span class="choice-content"><span class="choice-title">Buscar empleo / hoja de vida</span></span>
+              </label>
+
+              <label class="choice-card is-checkbox">
+                <input type="checkbox" name="no_puede_hacer_opciones" value="Tomar cursos y capacitaciones gratuitas" />
+                <span class="choice-indicator"></span>
+                <span class="choice-content"><span class="choice-title">Cursos y capacitaciones</span></span>
+              </label>
+
+              <label class="choice-card is-checkbox">
+                <input type="checkbox" name="no_puede_hacer_opciones" value="Hacer trámites, citas o certificados en línea" />
+                <span class="choice-indicator"></span>
+                <span class="choice-content"><span class="choice-title">Trámites y citas en línea</span></span>
+              </label>
+
+              <label class="choice-card is-checkbox">
+                <input type="checkbox" name="no_puede_hacer_opciones" value="Trabajar desde casa o editar documentos" />
+                <span class="choice-indicator"></span>
+                <span class="choice-content"><span class="choice-title">Trabajar o hacer documentos</span></span>
+              </label>
+            </div>
+
+            <textarea
+              id="no_puede_hacer_detalle"
+              name="no_puede_hacer_detalle"
+              class="textarea"
+              placeholder="Cuéntanos con tus palabras qué te gustaría lograr si tuvieras un computador en casa..."
+            ></textarea>
+            <span class="field-error-msg">Por favor marca al menos una opción o cuéntanos qué no puedes hacer.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Autorización y Botón de envío -->
+      <div class="consent-card" id="wrap-autorizacion">
+        <label class="consent-label">
+          <input type="checkbox" id="autorizacion" name="autorizacion" required />
+          <span>
+            Autorizo el tratamiento de mis datos personales únicamente para conocer las necesidades digitales
+            de la comunidad afro de Cali y poder ser contactado(a) sobre beneficios del programa con
+            <strong>Qinaya</strong> y la <strong>Alcaldía de Santiago de Cali</strong>. <span class="req">*</span>
+          </span>
+        </label>
+        <span class="field-error-msg">Por favor marca la casilla de autorización para poder enviar tus respuestas.</span>
+      </div>
+
+      <div class="submit-area">
+        <button type="submit" class="btn-submit" id="btnSubmit">
+          <span class="spinner" aria-hidden="true"></span>
+          <span id="btnSubmitText">Enviar mis respuestas</span>
+        </button>
+        <div class="status-banner" id="statusBanner" role="alert"></div>
+      </div>
+    </form>
+
+    <!-- Pantalla de confirmación -->
+    <section class="success-card" id="successCard" aria-live="polite">
+      <div class="success-icon">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+      </div>
+      <h2>¡Muchas gracias por participar!</h2>
+      <p id="successGreeting">
+        Hemos recibido tus respuestas correctamente. Tu voz es muy valiosa para construir más oportunidades digitales en nuestra comunidad afro de Cali.
+      </p>
+      <p style="font-size: 0.9rem; color: var(--ink-muted);">
+        Si resultas priorizado(a) para los beneficios del programa, nos comunicaremos contigo al número telefónico que registraste.
+      </p>
+
+      <div class="demo-notice" id="demoNotice">
+        <strong>Modo vista previa:</strong> Esta página aún no tiene pegada la URL del Google Apps Script. En el siguiente paso la conectaremos a tu Google Sheet para guardar cada respuesta automáticamente.
+      </div>
+
+      <button type="button" class="btn-secondary" id="btnNuevaRespuesta">
+        Llenar otra encuesta
+      </button>
+    </section>
+
+    <footer class="footer">
+      Alcaldía de Santiago de Cali · Secretaría de Bienestar Social &nbsp;|&nbsp; Qinaya
+    </footer>
+  </main>
+
+  <script>
+    /**
+     * =========================================================================
+     * CONEXIÓN CON GOOGLE SHEETS (GOOGLE APPS SCRIPT)
+     * En el siguiente paso pegaremos aquí la URL de la Aplicación Web generada
+     * desde Extensiones > Apps Script en tu Google Sheet.
+     * =========================================================================
+     */
+    const GOOGLE_SCRIPT_URL = "";
+
+    const form = document.getElementById("encuestaForm");
+    const btnSubmit = document.getElementById("btnSubmit");
+    const btnSubmitText = document.getElementById("btnSubmitText");
+    const statusBanner = document.getElementById("statusBanner");
+    const successCard = document.getElementById("successCard");
+    const successGreeting = document.getElementById("successGreeting");
+    const demoNotice = document.getElementById("demoNotice");
+    const progressFill = document.getElementById("progressFill");
+    const progressText = document.getElementById("progressText");
+    const progressBarWrap = document.getElementById("progressBarWrap");
+
+    const bloqueOrg = document.getElementById("bloque-organizacion");
+    const bloqueTv = document.getElementById("bloque-tv");
+    const bloqueSiPc = document.getElementById("bloque-si-pc");
+    const bloqueSinPc = document.getElementById("bloque-sin-pc");
+    const labelNoPuedeHacer = document.getElementById("label-no-puede-hacer");
+
+    // -------------------------------------------------------------------------
+    // Sincronizar estado visual de tarjetas táctiles (radio y checkbox)
+    // -------------------------------------------------------------------------
+    function syncChoiceCards() {
+      document.querySelectorAll(".choice-card").forEach((card) => {
+        const input = card.querySelector("input");
+        if (!input) return;
+        card.classList.toggle("selected", input.checked);
+      });
+    }
+
+    // -------------------------------------------------------------------------
+    // Mostrar u ocultar bloques condicionales según respuestas
+    // -------------------------------------------------------------------------
+    function updateConditionalBlocks() {
+      const orgVal = getRadioValue("pertenece_organizacion");
+      const tvVal = getRadioValue("tiene_tv");
+      const pcVal = getRadioValue("tiene_pc");
+      const estadoPcVal = getRadioValue("estado_pc");
+
+      // 1. Organización
+      toggleBlock(bloqueOrg, orgVal === "Sí");
+
+      // 2. Televisor
+      toggleBlock(bloqueTv, tvVal === "Sí");
+
+      // 3. Computador
+      const tienePc = pcVal === "Sí, tengo 1" || pcVal === "Sí, tengo más de 1";
+      const noTienePc = pcVal === "No";
+      const pcConProblemas = tienePc && (estadoPcVal === "No funciona bien" || estadoPcVal === "Es muy viejo y lento");
+
+      toggleBlock(bloqueSiPc, tienePc);
+
+      // Mostramos "qué no puedes hacer" si NO tiene PC, o si tiene uno que no funciona bien / es viejo y lento
+      toggleBlock(bloqueSinPc, noTienePc || pcConProblemas);
+
+      if (pcConProblemas) {
+        labelNoPuedeHacer.innerHTML = '¿Qué no puedes hacer hoy porque tu computador falla o es lento? <span class="req">*</span>';
+      } else {
+        labelNoPuedeHacer.innerHTML = '¿Qué no puedes hacer hoy por no tener computador? <span class="req">*</span>';
+      }
+
+      updateProgress();
+    }
+
+    function toggleBlock(el, show) {
+      el.classList.toggle("visible", show);
+      if (!show) {
+        el.querySelectorAll(".has-error").forEach((w) => w.classList.remove("has-error"));
+      }
+    }
+
+    function getRadioValue(name) {
+      const checked = form.querySelector(`input[name="${name}"]:checked`);
+      return checked ? checked.value : "";
+    }
+
+    function getCheckedValues(name) {
+      return Array.from(form.querySelectorAll(`input[name="${name}"]:checked`)).map((el) => el.value);
+    }
+
+    // -------------------------------------------------------------------------
+    // Barra de progreso inteligente
+    // -------------------------------------------------------------------------
+    function updateProgress() {
+      let total = 6; // nombres, apellidos, telefono, org, tv, pc (+ autorizacion = 7)
+      total += 1;
+      let done = 0;
+
+      if (form.nombres.value.trim()) done++;
+      if (form.apellidos.value.trim()) done++;
+      if (form.telefono.value.trim().length >= 7) done++;
+
+      const orgVal = getRadioValue("pertenece_organizacion");
+      if (orgVal) {
+        done++;
+        if (orgVal === "Sí") {
+          total++;
+          if (form.nombre_organizacion.value.trim()) done++;
+        }
+      }
+
+      const tvVal = getRadioValue("tiene_tv");
+      if (tvVal) {
+        done++;
+        if (tvVal === "Sí") {
+          total += 3;
+          if (getRadioValue("tipo_tv")) done++;
+          if (getCheckedValues("quienes_usan_tv").length > 0) done++;
+          if (getRadioValue("tv_como_pc")) done++;
+        }
+      }
+
+      const pcVal = getRadioValue("tiene_pc");
+      if (pcVal) {
+        done++;
+        const tienePc = pcVal === "Sí, tengo 1" || pcVal === "Sí, tengo más de 1";
+        if (tienePc) {
+          total += 2;
+          if (getRadioValue("estado_pc")) done++;
+          if (getCheckedValues("uso_pc_opciones").length > 0 || form.uso_pc_detalle.value.trim()) done++;
+        }
+        if (bloqueSinPc.classList.contains("visible")) {
+          total++;
+          if (getCheckedValues("no_puede_hacer_opciones").length > 0 || form.no_puede_hacer_detalle.value.trim()) done++;
+        }
+      }
+
+      if (form.autorizacion.checked) done++;
+
+      const pct = Math.min(100, Math.round((done / total) * 100));
+      progressFill.style.width = `${Math.max(6, pct)}%`;
+      progressText.textContent = pct === 100 ? "¡Listo para enviar! · 100%" : `Avance · ${pct}%`;
+    }
+
+    // Listeners generales
+    form.addEventListener("change", (e) => {
+      syncChoiceCards();
+      updateConditionalBlocks();
+      clearErrorOnParent(e.target);
+    });
+
+    form.addEventListener("input", (e) => {
+      updateProgress();
+      clearErrorOnParent(e.target);
+    });
+
+    function clearErrorOnParent(target) {
+      const wrap = target.closest(".field, .consent-card");
+      if (wrap) wrap.classList.remove("has-error");
+      statusBanner.className = "status-banner";
+      statusBanner.textContent = "";
+    }
+
+    // -------------------------------------------------------------------------
+    // Validación completa
+    // -------------------------------------------------------------------------
+    function setError(wrapperId, isError) {
+      const el = document.getElementById(wrapperId);
+      if (!el) return;
+      el.classList.toggle("has-error", isError);
+    }
+
+    function validateForm() {
+      let firstInvalid = null;
+      const check = (wrapperId, condition) => {
+        const invalid = !condition;
+        setError(wrapperId, invalid);
+        if (invalid && !firstInvalid) {
+          firstInvalid = document.getElementById(wrapperId);
+        }
+      };
+
+      const nombres = form.nombres.value.trim();
+      const apellidos = form.apellidos.value.trim();
+      const telefono = form.telefono.value.trim();
+      const correo = form.correo.value.trim();
+
+      check("wrap-nombres", nombres.length >= 2);
+      check("wrap-apellidos", apellidos.length >= 2);
+      check("wrap-telefono", telefono.replace(/\D/g, "").length >= 7);
+      check("wrap-correo", correo === "" || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo));
+
+      const orgVal = getRadioValue("pertenece_organizacion");
+      check("wrap-organizacion", orgVal !== "");
+      if (orgVal === "Sí") {
+        check("wrap-nombre-organizacion", form.nombre_organizacion.value.trim().length >= 2);
+      }
+
+      const tvVal = getRadioValue("tiene_tv");
+      check("wrap-tiene-tv", tvVal !== "");
+      if (tvVal === "Sí") {
+        check("wrap-tipo-tv", getRadioValue("tipo_tv") !== "");
+        check("wrap-quienes-tv", getCheckedValues("quienes_usan_tv").length > 0);
+        check("wrap-tv-como-pc", getRadioValue("tv_como_pc") !== "");
+      }
+
+      const pcVal = getRadioValue("tiene_pc");
+      check("wrap-tiene-pc", pcVal !== "");
+
+      const tienePc = pcVal === "Sí, tengo 1" || pcVal === "Sí, tengo más de 1";
+      if (tienePc) {
+        check("wrap-estado-pc", getRadioValue("estado_pc") !== "");
+        const usoValido =
+          getCheckedValues("uso_pc_opciones").length > 0 ||
+          form.uso_pc_detalle.value.trim().length >= 3;
+        check("wrap-uso-pc", usoValido);
+      }
+
+      if (bloqueSinPc.classList.contains("visible")) {
+        const noPuedeValido =
+          getCheckedValues("no_puede_hacer_opciones").length > 0 ||
+          form.no_puede_hacer_detalle.value.trim().length >= 3;
+        check("wrap-no-puede-hacer", noPuedeValido);
+      }
+
+      check("wrap-autorizacion", form.autorizacion.checked);
+
+      if (firstInvalid) {
+        firstInvalid.scrollIntoView({ behavior: "smooth", block: "center" });
+        return false;
+      }
+      return true;
+    }
+
+    // -------------------------------------------------------------------------
+    // Armar payload limpio para Google Sheets
+    // -------------------------------------------------------------------------
+    function buildPayload() {
+      const orgVal = getRadioValue("pertenece_organizacion");
+      const tvVal = getRadioValue("tiene_tv");
+      const pcVal = getRadioValue("tiene_pc");
+      const tienePc = pcVal === "Sí, tengo 1" || pcVal === "Sí, tengo más de 1";
+
+      const usoOpciones = getCheckedValues("uso_pc_opciones");
+      const usoDetalle = form.uso_pc_detalle.value.trim();
+      const usoPcTexto = [...usoOpciones, ...(usoDetalle ? [`Detalle: ${usoDetalle}`] : [])].join(" | ");
+
+      const noPuedeOpciones = getCheckedValues("no_puede_hacer_opciones");
+      const noPuedeDetalle = form.no_puede_hacer_detalle.value.trim();
+      const noPuedeTexto = [...noPuedeOpciones, ...(noPuedeDetalle ? [`Detalle: ${noPuedeDetalle}`] : [])].join(" | ");
+
+      return {
+        fecha_hora: new Date().toLocaleString("es-CO", { timeZone: "America/Bogota" }),
+        nombres: form.nombres.value.trim(),
+        apellidos: form.apellidos.value.trim(),
+        telefono: form.telefono.value.trim(),
+        correo: form.correo.value.trim() || "No registra",
+        pertenece_organizacion: orgVal,
+        nombre_organizacion: orgVal === "Sí" ? form.nombre_organizacion.value.trim() : "No aplica",
+        tiene_tv: tvVal,
+        tipo_tv: tvVal === "Sí" ? getRadioValue("tipo_tv") : "No aplica",
+        quienes_usan_tv: tvVal === "Sí" ? getCheckedValues("quienes_usan_tv").join(", ") : "No aplica",
+        tv_como_pantalla_pc: tvVal === "Sí" ? getRadioValue("tv_como_pc") : "No aplica",
+        tiene_pc: pcVal,
+        estado_pc: tienePc ? getRadioValue("estado_pc") : "No aplica",
+        uso_normal_pc: tienePc ? usoPcTexto : "No aplica",
+        que_no_puede_hacer_sin_pc: bloqueSinPc.classList.contains("visible") ? noPuedeTexto : "No aplica",
+        autorizacion_datos: form.autorizacion.checked ? "Sí" : "No"
+      };
+    }
+
+    // -------------------------------------------------------------------------
+    // Envío del formulario
+    // -------------------------------------------------------------------------
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!validateForm()) return;
+
+      const payload = buildPayload();
+
+      btnSubmit.disabled = true;
+      btnSubmit.classList.add("loading");
+      btnSubmitText.textContent = "Enviando tus respuestas...";
+      statusBanner.className = "status-banner";
+      statusBanner.textContent = "";
+
+      try {
+        if (!GOOGLE_SCRIPT_URL) {
+          // Modo vista previa mientras conectamos el Google Sheet
+          console.log("Datos listos para enviar a Google Sheets:", payload);
+          await new Promise((resolve) => setTimeout(resolve, 650));
+          showSuccess(payload.nombres, true);
+          return;
+        }
+
+        // Envío real a Google Apps Script usando text/plain para evitar errores CORS
+        const response = await fetch(GOOGLE_SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+
+        if (!response.ok) {
+          throw new Error("No se pudo guardar la respuesta. Código: " + response.status);
+        }
+
+        showSuccess(payload.nombres, false);
+      } catch (err) {
+        console.error(err);
+        statusBanner.className = "status-banner error";
+        statusBanner.textContent =
+          "Hubo un inconveniente al enviar tus datos. Por favor verifica tu conexión a internet e inténtalo de nuevo.";
+      } finally {
+        btnSubmit.disabled = false;
+        btnSubmit.classList.remove("loading");
+        btnSubmitText.textContent = "Enviar mis respuestas";
+      }
+    });
+
+    function showSuccess(nombre, isDemo) {
+      form.style.display = "none";
+      progressBarWrap.style.display = "none";
+      successGreeting.textContent = `¡Gracias, ${nombre}! Hemos recibido tus respuestas correctamente. Tu voz es muy valiosa para construir más oportunidades digitales en nuestra comunidad afro de Cali.`;
+      demoNotice.classList.toggle("visible", isDemo);
+      successCard.classList.add("visible");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Llenar otra encuesta
+    document.getElementById("btnNuevaRespuesta").addEventListener("click", () => {
+      form.reset();
+      syncChoiceCards();
+      updateConditionalBlocks();
+      form.querySelectorAll(".has-error").forEach((el) => el.classList.remove("has-error"));
+      successCard.classList.remove("visible");
+      form.style.display = "block";
+      progressBarWrap.style.display = "block";
+      updateProgress();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // Inicialización
+    syncChoiceCards();
+    updateProgress();
+  </script>
+</body>
+</html>
