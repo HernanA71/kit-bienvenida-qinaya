@@ -1504,11 +1504,9 @@
     /**
      * =========================================================================
      * CONEXIÓN CON GOOGLE SHEETS (GOOGLE APPS SCRIPT)
-     * En el siguiente paso pegaremos aquí la URL de la Aplicación Web generada
-     * desde Extensiones > Apps Script en tu Google Sheet.
      * =========================================================================
      */
-    const GOOGLE_SCRIPT_URL = "";
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwTdOejb7Zkm1rKKRaN0fWNc_3NY5LcVBfomarR6he5Yfw4I3BHKlzqqigcI4e0GkY/exec";
 
     const form = document.getElementById("encuestaForm");
     const btnSubmit = document.getElementById("btnSubmit");
@@ -1803,12 +1801,27 @@
         // Envío real a Google Apps Script usando text/plain para evitar errores CORS
         const response = await fetch(GOOGLE_SCRIPT_URL, {
           method: "POST",
+          redirect: "follow",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify(payload)
         });
 
         if (!response.ok) {
           throw new Error("No se pudo guardar la respuesta. Código: " + response.status);
+        }
+
+        const text = await response.text();
+        try {
+          const result = JSON.parse(text);
+          if (result && result.ok === false) {
+            throw new Error(result.error || "Error interno al guardar en Google Sheets.");
+          }
+        } catch (parseErr) {
+          if (parseErr instanceof SyntaxError) {
+            // Si el texto no era JSON pero el HTTP fue 200, continuamos sin bloquear
+          } else {
+            throw parseErr;
+          }
         }
 
         showSuccess(payload.nombres, false);
