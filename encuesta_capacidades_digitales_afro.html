@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Capacidades Digitales · Comunidad Afro de Cali | Qinaya & Alcaldía de Santiago de Cali</title>
+  <title>Capacidades Digitales · Comunidad Afro de Cali</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -143,8 +143,8 @@
     }
 
     .logo-alcaldia {
-      height: 54px;
-      max-width: 240px;
+      height: 62px;
+      max-width: 300px;
       width: auto;
       object-fit: contain;
     }
@@ -283,6 +283,10 @@
       justify-content: center;
       flex-shrink: 0;
       box-shadow: 0 4px 10px rgba(22, 42, 76, 0.22);
+    }
+
+    .section-num.indigo {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
     }
 
     .section-num.teal {
@@ -824,8 +828,8 @@
       }
 
       .logo-alcaldia {
-        height: 44px;
-        max-width: 210px;
+        height: 48px;
+        max-width: 245px;
       }
 
       .logo-qinaya {
@@ -873,7 +877,7 @@
       <div class="logos-bar">
         <div class="logo-slot">
           <img
-            src="logoalcaldia%20de%20cali%20bienestarsocial.png"
+            src="logoalcaldiadecalibienestarsocial1.png"
             alt="Alcaldía de Santiago de Cali - Secretaría de Bienestar Social"
             class="logo-alcaldia"
           />
@@ -895,14 +899,9 @@
         <div class="welcome-box">
           <p>
             <strong>¡Hola! Gracias por regalarnos unos minutos de tu tiempo.</strong>
-            Desde la alianza entre la <strong>Alcaldía de Santiago de Cali</strong> y <strong>Qinaya</strong>,
-            estamos escuchando a las familias y líderes de nuestra comunidad afro para conocer cómo acceden hoy
-            a la tecnología en sus hogares.
-          </p>
-          <p>
-            <span class="welcome-highlight">Llenar esta breve encuesta te puede traer beneficios:</span>
-            tus respuestas nos ayudarán a identificar necesidades reales y priorizar la entrega de herramientas
-            tecnológicas que fortalezcan el estudio, el trabajo y los sueños de tu hogar.
+            Queremos conocer cómo acceden hoy a la tecnología las familias y líderes de la comunidad afro de Cali.
+            Tus respuestas nos ayudarán a entender mejor sus necesidades y a orientar programas y proyectos
+            que mejoren la inclusión digital en la ciudad.
           </p>
         </div>
 
@@ -922,7 +921,7 @@
           <div class="section-num">1</div>
           <div>
             <h2 class="section-title">Tus datos de contacto</h2>
-            <p class="section-desc">Para poder comunicarnos contigo si resultas beneficiado(a).</p>
+            <p class="section-desc">Información básica para el registro de esta encuesta.</p>
           </div>
         </div>
 
@@ -1030,10 +1029,66 @@
         </div>
       </section>
 
-      <!-- SECCIÓN 2: TELEVISOR EN CASA -->
+      <!-- SECCIÓN 2: INTERNET EN CASA -->
       <section class="form-section" data-section="2">
         <div class="section-header">
-          <div class="section-num teal">2</div>
+          <div class="section-num indigo">2</div>
+          <div>
+            <h2 class="section-title">Internet en tu hogar</h2>
+            <p class="section-desc">
+              Cuéntanos si cuentas con conexión a internet en tu casa y de qué tipo es.
+            </p>
+          </div>
+        </div>
+
+        <div class="field" id="wrap-tipo-internet">
+          <span class="field-label">¿Tienes internet en tu casa? ¿Qué tipo de internet es? <span class="req">*</span></span>
+          <span class="field-hint">Selecciona la opción que mejor describe tu conexión actual en el hogar:</span>
+          <div class="options-grid cols-2">
+            <label class="choice-card">
+              <input type="radio" name="tipo_internet" value="Internet fijo / hogar" required />
+              <span class="choice-indicator"></span>
+              <span class="choice-content">
+                <span class="choice-title">Internet fijo / hogar</span>
+                <span class="choice-sub">Servicio de Wi-Fi o cable instalado en mi casa</span>
+              </span>
+            </label>
+
+            <label class="choice-card">
+              <input type="radio" name="tipo_internet" value="Solo datos del celular" required />
+              <span class="choice-indicator"></span>
+              <span class="choice-content">
+                <span class="choice-title">Solo datos del celular</span>
+                <span class="choice-sub">Me conecto únicamente con plan o recargas móviles</span>
+              </span>
+            </label>
+
+            <label class="choice-card">
+              <input type="radio" name="tipo_internet" value="Compartido con vecinos" required />
+              <span class="choice-indicator"></span>
+              <span class="choice-content">
+                <span class="choice-title">Compartido con vecinos</span>
+                <span class="choice-sub">Uso la red de un vecino o familiar cercano</span>
+              </span>
+            </label>
+
+            <label class="choice-card">
+              <input type="radio" name="tipo_internet" value="No tengo internet" required />
+              <span class="choice-indicator"></span>
+              <span class="choice-content">
+                <span class="choice-title">No tengo internet</span>
+                <span class="choice-sub">Actualmente no cuento con acceso a internet en casa</span>
+              </span>
+            </label>
+          </div>
+          <span class="field-error-msg">Por favor indícanos si tienes internet en casa y de qué tipo es.</span>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 3: TELEVISOR EN CASA -->
+      <section class="form-section" data-section="3">
+        <div class="section-header">
+          <div class="section-num teal">3</div>
           <div>
             <h2 class="section-title">Televisor en tu hogar</h2>
             <p class="section-desc">
@@ -1192,10 +1247,10 @@
         </div>
       </section>
 
-      <!-- SECCIÓN 3: COMPUTADOR EN CASA -->
-      <section class="form-section" data-section="3">
+      <!-- SECCIÓN 4: COMPUTADOR EN CASA -->
+      <section class="form-section" data-section="4">
         <div class="section-header">
-          <div class="section-num gold">3</div>
+          <div class="section-num gold">4</div>
           <div>
             <h2 class="section-title">Computador y acceso digital</h2>
             <p class="section-desc">
@@ -1400,9 +1455,8 @@
         <label class="consent-label">
           <input type="checkbox" id="autorizacion" name="autorizacion" required />
           <span>
-            Autorizo el tratamiento de mis datos personales únicamente para conocer las necesidades digitales
-            de la comunidad afro de Cali y poder ser contactado(a) sobre beneficios del programa con
-            <strong>Qinaya</strong> y la <strong>Alcaldía de Santiago de Cali</strong>. <span class="req">*</span>
+            Autorizo el tratamiento de mis datos personales únicamente con fines de diagnóstico y para orientar
+            programas y proyectos de inclusión digital en la comunidad afro de Santiago de Cali. <span class="req">*</span>
           </span>
         </label>
         <span class="field-error-msg">Por favor marca la casilla de autorización para poder enviar tus respuestas.</span>
@@ -1426,10 +1480,10 @@
       </div>
       <h2>¡Muchas gracias por participar!</h2>
       <p id="successGreeting">
-        Hemos recibido tus respuestas correctamente. Tu voz es muy valiosa para construir más oportunidades digitales en nuestra comunidad afro de Cali.
+        Hemos recibido tus respuestas correctamente. Tu aporte es muy valioso para comprender mejor las necesidades tecnológicas de la comunidad afro en Cali.
       </p>
       <p style="font-size: 0.9rem; color: var(--ink-muted);">
-        Si resultas priorizado(a) para los beneficios del programa, nos comunicaremos contigo al número telefónico que registraste.
+        Esta información nos ayudará a orientar programas y proyectos que fortalezcan la inclusión digital en la ciudad.
       </p>
 
       <div class="demo-notice" id="demoNotice">
@@ -1442,7 +1496,7 @@
     </section>
 
     <footer class="footer">
-      Alcaldía de Santiago de Cali · Secretaría de Bienestar Social &nbsp;|&nbsp; Qinaya
+      Encuesta de Capacidades Digitales · Comunidad Afro de Santiago de Cali
     </footer>
   </main>
 
@@ -1538,8 +1592,7 @@
     // Barra de progreso inteligente
     // -------------------------------------------------------------------------
     function updateProgress() {
-      let total = 6; // nombres, apellidos, telefono, org, tv, pc (+ autorizacion = 7)
-      total += 1;
+      let total = 8; // nombres, apellidos, telefono, org, internet, tv, pc, autorizacion
       let done = 0;
 
       if (form.nombres.value.trim()) done++;
@@ -1554,6 +1607,8 @@
           if (form.nombre_organizacion.value.trim()) done++;
         }
       }
+
+      if (getRadioValue("tipo_internet")) done++;
 
       const tvVal = getRadioValue("tiene_tv");
       if (tvVal) {
@@ -1642,6 +1697,9 @@
         check("wrap-nombre-organizacion", form.nombre_organizacion.value.trim().length >= 2);
       }
 
+      const internetVal = getRadioValue("tipo_internet");
+      check("wrap-tipo-internet", internetVal !== "");
+
       const tvVal = getRadioValue("tiene_tv");
       check("wrap-tiene-tv", tvVal !== "");
       if (tvVal === "Sí") {
@@ -1683,6 +1741,7 @@
     // -------------------------------------------------------------------------
     function buildPayload() {
       const orgVal = getRadioValue("pertenece_organizacion");
+      const internetVal = getRadioValue("tipo_internet");
       const tvVal = getRadioValue("tiene_tv");
       const pcVal = getRadioValue("tiene_pc");
       const tienePc = pcVal === "Sí, tengo 1" || pcVal === "Sí, tengo más de 1";
@@ -1703,6 +1762,8 @@
         correo: form.correo.value.trim() || "No registra",
         pertenece_organizacion: orgVal,
         nombre_organizacion: orgVal === "Sí" ? form.nombre_organizacion.value.trim() : "No aplica",
+        tiene_internet: internetVal === "No tengo internet" ? "No" : "Sí",
+        tipo_internet: internetVal,
         tiene_tv: tvVal,
         tipo_tv: tvVal === "Sí" ? getRadioValue("tipo_tv") : "No aplica",
         quienes_usan_tv: tvVal === "Sí" ? getCheckedValues("quienes_usan_tv").join(", ") : "No aplica",
@@ -1766,7 +1827,7 @@
     function showSuccess(nombre, isDemo) {
       form.style.display = "none";
       progressBarWrap.style.display = "none";
-      successGreeting.textContent = `¡Gracias, ${nombre}! Hemos recibido tus respuestas correctamente. Tu voz es muy valiosa para construir más oportunidades digitales en nuestra comunidad afro de Cali.`;
+      successGreeting.textContent = `¡Gracias, ${nombre}! Hemos recibido tus respuestas correctamente. Tu aporte es muy valioso para entender mejor las necesidades tecnológicas de la comunidad afro en Cali.`;
       demoNotice.classList.toggle("visible", isDemo);
       successCard.classList.add("visible");
       window.scrollTo({ top: 0, behavior: "smooth" });
