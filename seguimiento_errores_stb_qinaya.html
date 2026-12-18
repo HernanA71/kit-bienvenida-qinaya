@@ -1153,6 +1153,11 @@
           </div>
 
           <div class="form-group">
+            <label for="newTech">Asignar a Técnico Responsable (opcional)</label>
+            <input type="text" id="newTech" class="input-ctrl" placeholder="Ej. Pepe / Carlos / Equipo Firmware (déjalo vacío si aún no se asigna)" />
+          </div>
+
+          <div class="form-group">
             <label for="newDesc">Descripción Detallada *</label>
             <textarea id="newDesc" class="textarea-ctrl" placeholder="Explica qué ocurre en el dispositivo y en qué escenario se presenta..." required></textarea>
           </div>
@@ -1615,7 +1620,7 @@
         if (!item) return;
         document.getElementById("updId").value = item.id;
         document.getElementById("updTicketLabel").textContent = `${item.id} · ${item.title}`;
-        syncStatusRadios(item.status === "pending" ? "resolved" : item.status);
+        syncStatusRadios(item.status || "pending");
         document.getElementById("updTech").value = item.technician || "";
         document.getElementById("updDate").value = item.solvedDate || todayISO();
         document.getElementById("updVersion").value = item.version || "";
@@ -1729,6 +1734,7 @@
       }
 
       const repDate = document.getElementById("newReportedDate").value || todayISO();
+      const assignedTech = document.getElementById("newTech").value.trim();
       const newIssue = {
         id: nextId,
         title: document.getElementById("newTitle").value.trim(),
@@ -1742,12 +1748,19 @@
         impact: document.getElementById("newImpact").value.trim(),
         evidenceImg: evidenceDataUrl,
         evidenceLabel: evidenceDataUrl ? "Evidencia adjunta" : "",
-        technician: "",
+        technician: assignedTech,
         solvedDate: "",
         version: "",
-        solutionNotes: "",
+        solutionNotes: assignedTech ? `Asignado a ${assignedTech} para revisión y fecha de solución.` : "",
         history: [
-          { date: repDate, status: "pending", by: "Hernán", note: "Incidencia creada en el tablero de seguimiento." }
+          {
+            date: repDate,
+            status: "pending",
+            by: "Hernán",
+            note: assignedTech
+              ? `Incidencia creada y asignada a ${assignedTech}.`
+              : "Incidencia creada en el tablero de seguimiento."
+          }
         ]
       };
 
