@@ -1,0 +1,1822 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Qinaya · Tablero de Seguimiento Técnico STB</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #f1f5f9;
+      --bg-card: #ffffff;
+      --navy: #0c2340;
+      --navy-mid: #163a66;
+      --blue: #1d4ed8;
+      --sky: #0284c7;
+      --text-main: #0f172a;
+      --text-sec: #334155;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+
+      /* Semáforo */
+      --red: #dc2626;
+      --red-dark: #991b1b;
+      --red-bg: #fef2f2;
+      --red-border: #fecaca;
+
+      --amber: #d97706;
+      --amber-dark: #92400e;
+      --amber-bg: #fffbeb;
+      --amber-border: #fde68a;
+
+      --green: #16a34a;
+      --green-dark: #166534;
+      --green-bg: #f0fdf4;
+      --green-border: #bbf7d0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding-bottom: 56px;
+      line-height: 1.5;
+    }
+
+    /* TOP BAR */
+    .top-stripe {
+      height: 5px;
+      background: linear-gradient(90deg, #dc2626 0%, #f59e0b 48%, #16a34a 100%);
+    }
+
+    .header-wrap {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 4px 18px rgba(12, 35, 64, 0.06);
+    }
+
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand img {
+      height: 36px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .brand-divider {
+      width: 1px;
+      height: 30px;
+      background: #cbd5e1;
+    }
+
+    .brand-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 2px;
+    }
+
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 99px;
+      background: #eff6ff;
+      color: var(--blue);
+      border: 1px solid #bfdbfe;
+    }
+
+    .sync-pill.cloud {
+      background: var(--green-bg);
+      color: var(--green-dark);
+      border-color: var(--green-border);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      border-radius: 9px;
+      padding: 8px 13px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: var(--navy);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.16s ease;
+    }
+    .btn:hover { background: #e2e8f0; border-color: #94a3b8; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--navy), var(--blue));
+      color: #ffffff;
+      border: none;
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.25);
+    }
+    .btn-primary:hover { opacity: 0.93; transform: translateY(-1px); background: linear-gradient(135deg, var(--navy), var(--blue)); }
+
+    .btn-green {
+      background: linear-gradient(135deg, #15803d, #16a34a);
+      color: #ffffff;
+      border: none;
+    }
+    .btn-green:hover { opacity: 0.92; background: linear-gradient(135deg, #15803d, #16a34a); }
+
+    /* MAIN */
+    .container {
+      max-width: 1180px;
+      margin: 22px auto 0;
+      padding: 0 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* HERO SUMMARY & TRAFFIC LIGHT KPIS */
+    .summary-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 22px;
+      box-shadow: 0 6px 24px rgba(12, 35, 64, 0.05);
+    }
+
+    .summary-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .summary-top h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .summary-top p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .progress-box {
+      min-width: 260px;
+      flex: 0 1 340px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .progress-track {
+      height: 12px;
+      background: #fee2e2;
+      border-radius: 99px;
+      overflow: hidden;
+      display: flex;
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+
+    .prog-green {
+      background: linear-gradient(90deg, #16a34a, #22c55e);
+      height: 100%;
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .prog-amber {
+      background: linear-gradient(90deg, #f59e0b, #fbbf24);
+      height: 100%;
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 820px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 480px) { .kpi-grid { grid-template-columns: 1fr; } }
+
+    .kpi-card {
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+    }
+
+    .kpi-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.07);
+    }
+
+    .kpi-card.kpi-red { background: var(--red-bg); border-color: var(--red-border); }
+    .kpi-card.kpi-amber { background: var(--amber-bg); border-color: var(--amber-border); }
+    .kpi-card.kpi-green { background: var(--green-bg); border-color: var(--green-border); }
+
+    .kpi-icon-circle {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .kpi-total .kpi-icon-circle { background: #e0f2fe; color: var(--navy); }
+    .kpi-red .kpi-icon-circle { background: #fee2e2; color: var(--red); }
+    .kpi-amber .kpi-icon-circle { background: #fef3c7; color: var(--amber); }
+    .kpi-green .kpi-icon-circle { background: #dcfce7; color: var(--green); }
+
+    .kpi-num {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.85rem;
+      font-weight: 800;
+      line-height: 1.05;
+      color: var(--navy);
+    }
+    .kpi-red .kpi-num { color: var(--red-dark); }
+    .kpi-amber .kpi-num { color: var(--amber-dark); }
+    .kpi-green .kpi-num { color: var(--green-dark); }
+
+    .kpi-lbl {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-sec);
+      margin-top: 2px;
+    }
+
+    /* FILTERS TOOLBAR */
+    .filters-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 16px;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pill {
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 6px 13px;
+      border-radius: 99px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: var(--text-sec);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .pill:hover { border-color: var(--navy); color: var(--navy); }
+    .pill.active { background: var(--navy); color: #ffffff; border-color: var(--navy); }
+    .pill.active-red { background: var(--red); color: #ffffff; border-color: var(--red); }
+    .pill.active-amber { background: var(--amber); color: #ffffff; border-color: var(--amber); }
+    .pill.active-green { background: var(--green); color: #ffffff; border-color: var(--green); }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .input-ctrl, .select-ctrl, .textarea-ctrl {
+      font-family: inherit;
+      font-size: 0.86rem;
+      padding: 8px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 9px;
+      background: #f8fafc;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .input-ctrl:focus, .select-ctrl:focus, .textarea-ctrl:focus {
+      background: #ffffff;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    }
+
+    /* ISSUE CARDS LIST */
+    .issues-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .issue-card {
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-left: 7px solid var(--red);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
+      transition: all 0.25s ease;
+    }
+
+    .issue-card.status-pending {
+      border-left-color: var(--red);
+    }
+
+    .issue-card.status-progress {
+      border-left-color: var(--amber);
+    }
+
+    .issue-card.status-resolved {
+      border-left-color: var(--green);
+      border-color: var(--green-border);
+      border-left-width: 7px;
+      background: linear-gradient(180deg, #ffffff 0%, #f7fef9 100%);
+    }
+
+    .issue-main {
+      padding: 18px 20px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 820px) {
+      .issue-main {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+    }
+
+    /* Technical SVG Badge */
+    .tech-visual {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      flex-shrink: 0;
+      transition: all 0.25s ease;
+    }
+
+    .status-pending .tech-visual {
+      background: var(--red-bg);
+      border: 1.5px solid var(--red-border);
+      color: var(--red);
+    }
+    .status-progress .tech-visual {
+      background: var(--amber-bg);
+      border: 1.5px solid var(--amber-border);
+      color: var(--amber);
+    }
+    .status-resolved .tech-visual {
+      background: var(--green-bg);
+      border: 1.5px solid var(--green-border);
+      color: var(--green);
+    }
+
+    .tech-status-dot {
+      position: absolute;
+      bottom: -4px;
+      right: -4px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2.5px solid #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .status-pending .tech-status-dot { background: var(--red); box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.22); }
+    .status-progress .tech-status-dot { background: var(--amber); }
+    .status-resolved .tech-status-dot { background: var(--green); }
+
+    /* Issue Body */
+    .issue-meta-top {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 6px;
+    }
+
+    .ticket-id {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--navy);
+      background: #e2e8f0;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      padding: 3px 10px;
+      border-radius: 99px;
+    }
+    .status-badge.pending { background: var(--red-bg); color: var(--red-dark); border: 1px solid var(--red-border); }
+    .status-badge.progress { background: var(--amber-bg); color: var(--amber-dark); border: 1px solid var(--amber-border); }
+    .status-badge.resolved { background: var(--green-bg); color: var(--green-dark); border: 1px solid var(--green-border); }
+
+    .status-dot-mini {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .pending .status-dot-mini { background: var(--red); animation: pulseRed 1.8s infinite; }
+    .progress .status-dot-mini { background: var(--amber); }
+    .resolved .status-dot-mini { background: var(--green); }
+
+    @keyframes pulseRed {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.55); }
+      60% { box-shadow: 0 0 0 6px rgba(220, 38, 38, 0); }
+    }
+
+    .prio-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .prio-critica { background: #7f1d1d; color: #ffffff; }
+    .prio-alta { background: #ffedd5; color: #9a3412; border: 1px solid #fed7aa; }
+    .prio-media { background: #e0f2fe; color: #075985; border: 1px solid #bae6fd; }
+
+    .cat-badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: #f1f5f9;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .issue-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 6px;
+      line-height: 1.25;
+    }
+
+    .issue-desc {
+      font-size: 0.87rem;
+      color: var(--text-sec);
+      margin-bottom: 10px;
+    }
+
+    .impact-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.79rem;
+      font-weight: 600;
+      color: #7c2d12;
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      padding: 5px 10px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    .status-resolved .impact-line {
+      color: var(--green-dark);
+      background: #ecfdf5;
+      border-color: var(--green-border);
+    }
+
+    /* Evidence thumbnail */
+    .evidence-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    .evidence-thumb-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 6px 10px 6px 6px;
+      cursor: pointer;
+      transition: all 0.15s;
+      font-family: inherit;
+      text-align: left;
+    }
+    .evidence-thumb-btn:hover {
+      border-color: var(--blue);
+      background: #eff6ff;
+    }
+    .evidence-thumb-btn img {
+      width: 54px;
+      height: 40px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+    }
+    .evidence-thumb-btn span {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--navy);
+      display: block;
+    }
+    .evidence-thumb-btn small {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    /* Solution / Tracking Footer inside card */
+    .solution-panel {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 11px;
+      font-size: 0.82rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+    }
+    .status-pending .solution-panel {
+      background: #fff5f5;
+      border: 1px dashed #fca5a5;
+    }
+    .status-progress .solution-panel {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+    }
+    .status-resolved .solution-panel {
+      background: #ecfdf5;
+      border: 1.5px solid #86efac;
+    }
+
+    .sol-item label {
+      display: block;
+      font-size: 0.69rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+    .sol-item .val {
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .status-resolved .sol-item .val.green-val { color: var(--green-dark); }
+
+    .sol-notes {
+      grid-column: 1 / -1;
+      padding-top: 8px;
+      border-top: 1px solid rgba(15, 23, 42, 0.08);
+      color: var(--text-sec);
+    }
+
+    /* Actions Column */
+    .issue-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 190px;
+    }
+
+    .btn-update-status {
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: all 0.16s;
+    }
+
+    .status-pending .btn-update-status {
+      background: linear-gradient(135deg, #b91c1c, #dc2626);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(220, 38, 38, 0.28);
+    }
+    .status-pending .btn-update-status:hover { opacity: 0.92; transform: translateY(-1px); }
+
+    .status-progress .btn-update-status {
+      background: linear-gradient(135deg, #b45309, #d97706);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(217, 119, 6, 0.25);
+    }
+
+    .status-resolved .btn-update-status {
+      background: #ffffff;
+      color: var(--green-dark);
+      border: 1.5px solid #86efac;
+    }
+    .status-resolved .btn-update-status:hover { background: var(--green-bg); }
+
+    .btn-mini-row {
+      display: flex;
+      gap: 6px;
+    }
+    .btn-mini {
+      flex: 1;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 6px 8px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: var(--text-sec);
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .btn-mini:hover { background: #e2e8f0; color: var(--navy); }
+    .btn-mini.danger:hover { background: #fee2e2; color: var(--red-dark); border-color: #fca5a5; }
+
+    /* MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(12, 35, 64, 0.55);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: 18px;
+      max-width: 560px;
+      width: 100%;
+      max-height: 92vh;
+      overflow-y: auto;
+      box-shadow: 0 24px 60px rgba(12, 35, 64, 0.28);
+      animation: popIn 0.2s ease;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.96) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .modal-hdr {
+      background: linear-gradient(135deg, var(--navy), var(--navy-mid));
+      color: #ffffff;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .modal-hdr h3 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.08rem;
+      font-weight: 800;
+    }
+    .modal-close {
+      background: rgba(255, 255, 255, 0.16);
+      border: none;
+      color: #ffffff;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+    .modal-close:hover { background: rgba(255, 255, 255, 0.28); }
+
+    .modal-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 5px;
+    }
+    .form-group .input-ctrl,
+    .form-group .select-ctrl,
+    .form-group .textarea-ctrl {
+      width: 100%;
+    }
+    .textarea-ctrl { min-height: 84px; resize: vertical; }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 520px) { .form-row-2 { grid-template-columns: 1fr; } }
+
+    /* Status radio selector inside modal */
+    .status-selector {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .st-opt {
+      border: 2px solid #e2e8f0;
+      border-radius: 11px;
+      padding: 10px 8px;
+      text-align: center;
+      cursor: pointer;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: 0.8rem;
+      transition: all 0.15s;
+      background: #f8fafc;
+      color: var(--text-sec);
+    }
+    .st-opt input { display: none; }
+    .st-opt.sel-pending { border-color: var(--red); background: var(--red-bg); color: var(--red-dark); }
+    .st-opt.sel-progress { border-color: var(--amber); background: var(--amber-bg); color: var(--amber-dark); }
+    .st-opt.sel-resolved { border-color: var(--green); background: var(--green-bg); color: var(--green-dark); }
+
+    .modal-footer {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      background: #f8fafc;
+    }
+
+    /* LIGHTBOX */
+    .lightbox-box {
+      max-width: 780px;
+      width: 100%;
+      background: #0f172a;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+    }
+    .lightbox-hdr {
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #ffffff;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+    .lightbox-img {
+      width: 100%;
+      max-height: 75vh;
+      object-fit: contain;
+      display: block;
+      background: #020617;
+    }
+
+    /* HISTORY LIST */
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .history-item {
+      border-left: 3px solid var(--blue);
+      background: #f8fafc;
+      padding: 9px 12px;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.82rem;
+    }
+    .history-item.h-resolved { border-left-color: var(--green); background: var(--green-bg); }
+    .history-item.h-pending { border-left-color: var(--red); background: var(--red-bg); }
+    .history-item.h-progress { border-left-color: var(--amber); background: var(--amber-bg); }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--navy);
+      color: #ffffff;
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      box-shadow: 0 10px 26px rgba(12, 35, 64, 0.35);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.25s;
+      z-index: 200;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    .empty-state {
+      text-align: center;
+      background: #ffffff;
+      border: 1px dashed #cbd5e1;
+      border-radius: 16px;
+      padding: 36px 20px;
+      color: var(--text-muted);
+    }
+
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      .header-actions, .filters-bar, .issue-actions, .no-print { display: none !important; }
+      .header-wrap { position: static; box-shadow: none; }
+      .issue-card { break-inside: avoid; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-stripe"></div>
+
+  <header class="header-wrap">
+    <div class="header-inner">
+      <div class="brand">
+        <img src="logo_transparent.png" alt="Qinaya" onerror="this.style.display='none'" />
+        <div class="brand-divider"></div>
+        <div>
+          <div class="brand-title">Seguimiento Técnico de Errores STB</div>
+          <div class="brand-sub">
+            <span>Control de Calidad y Correcciones de Firmware / Launcher Android</span>
+            <span class="sync-pill" id="syncBadge">💾 Guardado local</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button class="btn btn-primary" id="btnAddIssue">＋ Reportar Nuevo Error</button>
+        <button class="btn" id="btnSyncNow" style="display:none;">🔄 Sincronizar</button>
+        <button class="btn btn-green" id="btnExportCSV">📥 Exportar Excel</button>
+        <button class="btn" onclick="window.print()">🖨️ PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- RESUMEN Y SEMÁFORO GLOBAL -->
+    <section class="summary-card">
+      <div class="summary-top">
+        <div>
+          <h1>Estado de Correcciones Pendientes en Dispositivos STB</h1>
+          <p>Seguimiento de calidad previo a entrega a clientes · Los técnicos actualizan el estado de <strong style="color:var(--red);">Rojo (Pendiente)</strong> a <strong style="color:var(--green);">Verde (Solucionado)</strong> con fecha y detalle de la corrección.</p>
+        </div>
+        <div class="progress-box">
+          <div class="progress-meta">
+            <span style="color:var(--navy);">Avance de Soluciones</span>
+            <span id="progressPct" style="color:var(--green-dark);">0% resuelto</span>
+          </div>
+          <div class="progress-track">
+            <div class="prog-green" id="progGreen" style="width:0%"></div>
+            <div class="prog-amber" id="progAmber" style="width:0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card kpi-total" data-quick-filter="all">
+          <div class="kpi-icon-circle">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="kpi-num" id="kpiTotal">0</div>
+            <div class="kpi-lbl">Total Errores</div>
+          </div>
+        </div>
+
+        <div class="kpi-card kpi-red" data-quick-filter="pending">
+          <div class="kpi-icon-circle">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+              <line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+            </svg>
+          </div>
+          <div>
+            <div class="kpi-num" id="kpiPending">0</div>
+            <div class="kpi-lbl">🔴 Pendientes</div>
+          </div>
+        </div>
+
+        <div class="kpi-card kpi-amber" data-quick-filter="progress">
+          <div class="kpi-icon-circle">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="kpi-num" id="kpiProgress">0</div>
+            <div class="kpi-lbl">🟡 En Progreso</div>
+          </div>
+        </div>
+
+        <div class="kpi-card kpi-green" data-quick-filter="resolved">
+          <div class="kpi-icon-circle">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+              <polyline points="22 4 12 14.01 9 11.01"/>
+            </svg>
+          </div>
+          <div>
+            <div class="kpi-num" id="kpiResolved">0</div>
+            <div class="kpi-lbl">🟢 Solucionados</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FILTROS -->
+    <section class="filters-bar">
+      <div class="filter-pills" id="statusFilterPills">
+        <button class="pill active" data-filter="all">Todos</button>
+        <button class="pill" data-filter="pending">🔴 Pendientes</button>
+        <button class="pill" data-filter="progress">🟡 En Progreso</button>
+        <button class="pill" data-filter="resolved">🟢 Solucionados</button>
+      </div>
+
+      <div class="search-box">
+        <select id="prioFilter" class="select-ctrl" aria-label="Filtrar por prioridad">
+          <option value="all">Todas las prioridades</option>
+          <option value="Crítica">Prioridad: Crítica</option>
+          <option value="Alta">Prioridad: Alta</option>
+          <option value="Media">Prioridad: Media</option>
+        </select>
+        <input type="text" id="searchInput" class="input-ctrl" placeholder="Buscar error, técnico o solución..." style="min-width: 230px;" />
+      </div>
+    </section>
+
+    <!-- LISTA DE ERRORES -->
+    <section class="issues-list" id="issuesList"></section>
+  </main>
+
+  <!-- MODAL: ACTUALIZAR ESTADO / REGISTRAR SOLUCIÓN -->
+  <div class="modal-backdrop" id="updateModal">
+    <div class="modal-box">
+      <div class="modal-hdr">
+        <h3 id="updateModalTitle">🔧 Actualizar Estado del Error</h3>
+        <button class="modal-close" data-close-modal="updateModal">×</button>
+      </div>
+      <form id="updateForm">
+        <input type="hidden" id="updId" />
+        <div class="modal-body">
+          <div style="background:#f1f5f9; padding:10px 12px; border-radius:9px; font-size:0.84rem;">
+            <strong id="updTicketLabel" style="color:var(--navy);"></strong>
+          </div>
+
+          <div class="form-group">
+            <label>Nuevo Estado del Error</label>
+            <div class="status-selector" id="updStatusSelector">
+              <label class="st-opt" data-st="pending">
+                <input type="radio" name="updStatus" value="pending" />
+                🔴 Pendiente
+              </label>
+              <label class="st-opt" data-st="progress">
+                <input type="radio" name="updStatus" value="progress" />
+                🟡 En Progreso
+              </label>
+              <label class="st-opt" data-st="resolved">
+                <input type="radio" name="updStatus" value="resolved" />
+                🟢 Solucionado
+              </label>
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="updTech">Técnico Responsable *</label>
+              <input type="text" id="updTech" class="input-ctrl" placeholder="Ej. Pepe / Carlos / Equipo Firmware" required />
+            </div>
+            <div class="form-group">
+              <label for="updDate">Fecha de Actualización / Solución *</label>
+              <input type="date" id="updDate" class="input-ctrl" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="updVersion">Versión de Firmware / Launcher / Imagen (opcional)</label>
+            <input type="text" id="updVersion" class="input-ctrl" placeholder="Ej. Launcher v2.4.1 / Imagen STB Dic-2026" />
+          </div>
+
+          <div class="form-group">
+            <label for="updNotes">Detalle Técnico de la Solución o Avance *</label>
+            <textarea id="updNotes" class="textarea-ctrl" placeholder="Describe qué se corrigió, cómo verificarlo o qué falta para cerrarlo..." required></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn" data-close-modal="updateModal">Cancelar</button>
+          <button type="submit" class="btn btn-primary" id="btnSaveUpdate">💾 Guardar Actualización</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: AGREGAR NUEVO ERROR -->
+  <div class="modal-backdrop" id="addModal">
+    <div class="modal-box">
+      <div class="modal-hdr">
+        <h3>＋ Reportar Nuevo Error STB</h3>
+        <button class="modal-close" data-close-modal="addModal">×</button>
+      </div>
+      <form id="addForm">
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="newTitle">Título del Error *</label>
+            <input type="text" id="newTitle" class="input-ctrl" placeholder="Ej. Error al reconectar Wi-Fi tras reinicio" required />
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="newCategory">Categoría *</label>
+              <select id="newCategory" class="select-ctrl">
+                <option value="Interfaz / Launcher">Interfaz / Launcher</option>
+                <option value="Sistema / Firmware">Sistema / Firmware</option>
+                <option value="Audio / Pantalla HDMI">Audio / Pantalla HDMI</option>
+                <option value="Apps / Modo Cerrado">Apps / Modo Cerrado</option>
+                <option value="Branding / Wallpaper">Branding / Wallpaper</option>
+                <option value="Navegación / UX">Navegación / UX</option>
+                <option value="Conectividad / Red">Conectividad / Red</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="newPriority">Prioridad *</label>
+              <select id="newPriority" class="select-ctrl">
+                <option value="Crítica">Crítica</option>
+                <option value="Alta" selected>Alta</option>
+                <option value="Media">Media</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="newIcon">Ícono Técnico</label>
+              <select id="newIcon" class="select-ctrl">
+                <option value="wrench">🔧 Ajuste Técnico / Firmware</option>
+                <option value="clock">⏰ Fecha / Hora / Alerta</option>
+                <option value="lock">🔒 Modo Cerrado / Apps</option>
+                <option value="wallpaper">🖼️ Fondo de Pantalla</option>
+                <option value="audio">🔊 Audio / HDMI / Pantalla</option>
+                <option value="nav">↩️ Navegación / Botones</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="newReportedDate">Fecha de Reporte</label>
+              <input type="date" id="newReportedDate" class="input-ctrl" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="newDesc">Descripción Detallada *</label>
+            <textarea id="newDesc" class="textarea-ctrl" placeholder="Explica qué ocurre en el dispositivo y en qué escenario se presenta..." required></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="newImpact">Impacto en Cliente / Operación *</label>
+            <input type="text" id="newImpact" class="input-ctrl" placeholder="Ej. Genera mala experiencia en demos o llamadas a soporte" required />
+          </div>
+
+          <div class="form-group">
+            <label for="newImageFile">Adjuntar Foto de Evidencia (opcional)</label>
+            <input type="file" id="newImageFile" class="input-ctrl" accept="image/*" />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn" data-close-modal="addModal">Cancelar</button>
+          <button type="submit" class="btn btn-primary">＋ Agregar al Seguimiento</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: HISTORIAL -->
+  <div class="modal-backdrop" id="historyModal">
+    <div class="modal-box">
+      <div class="modal-hdr">
+        <h3 id="historyModalTitle">🕒 Historial de Seguimiento</h3>
+        <button class="modal-close" data-close-modal="historyModal">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="history-list" id="historyList"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" data-close-modal="historyModal">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX EVIDENCIA -->
+  <div class="modal-backdrop" id="lightboxModal">
+    <div class="lightbox-box">
+      <div class="lightbox-hdr">
+        <span id="lightboxCaption">Evidencia</span>
+        <button class="modal-close" data-close-modal="lightboxModal">×</button>
+      </div>
+      <img id="lightboxImg" class="lightbox-img" src="" alt="Evidencia" />
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /**
+     * =========================================================================
+     * SINCRONIZACIÓN EN LA NUBE (GOOGLE SHEETS / APPS SCRIPT)
+     * =========================================================================
+     */
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzqbYi3k_HyfpmJyZZLuWoYSEH5LBNbTN_yqsczj8xIA3LrUgDoMOIHMwkP2T8jaaaY0Q/exec";
+    const STORAGE_KEY = "qinaya_stb_bug_tracker_v1";
+
+    // Iconos SVG técnicos vectoriales
+    const TECH_ICONS = {
+      clock: `<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5"/><path d="M5 3L2 6"/><path d="M22 6l-3-3"/></svg>`,
+      lock: `<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><circle cx="12" cy="16" r="1"/></svg>`,
+      wallpaper: `<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="22 13 16 8 9 15"/></svg>`,
+      audio: `<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>`,
+      nav: `<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M9 12H15"/><path d="M9 12l3-3"/><path d="M9 12l3 3"/></svg>`,
+      wrench: `<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>`
+    };
+
+    const DEFAULT_ISSUES = [
+      {
+        id: "STB-001",
+        title: "Franja roja persistente de error de fecha y hora al conectar a red",
+        category: "Sistema / Firmware",
+        priority: "Crítica",
+        icon: "clock",
+        status: "pending",
+        reportedDate: "2025-12-18",
+        reportedNote: "Solicitado hace casi 1 año — reincidente en entregas actuales",
+        description: "Incluso con el dispositivo conectado correctamente a internet (como se observa en la evidencia con Ping: 122 ms), el launcher continúa mostrando en la parte superior la franja roja gigante: 'La hora del dispositivo es incorrecta. Esto impide conectarse a los servicios / Arreglar la hora'.",
+        impact: "Impacto comercial crítico: proyecta sensación de falla grave y resulta antivendible en demostraciones frente a clientes.",
+        evidenceImg: "evidencia_error_hora_stb.png",
+        evidenceLabel: "Foto real: Alerta roja con Ping activo (122 ms)",
+        technician: "",
+        solvedDate: "",
+        version: "",
+        solutionNotes: "",
+        history: [
+          { date: "2026-12-18", status: "pending", by: "Hernán / Catalina", note: "Reiteración urgente: el error sigue presente en equipos entregados a clientes tras casi 1 año de haber solicitado eliminarlo." }
+        ]
+      },
+      {
+        id: "STB-002",
+        title: "STB en modo cerrado bloquea apps/Play Store y falla en mostrar las apps vendidas",
+        category: "Apps / Modo Cerrado",
+        priority: "Alta",
+        icon: "lock",
+        status: "pending",
+        reportedDate: "2026-12-18",
+        reportedNote: "Reportado por seguimiento comercial y entregas",
+        description: "Cuando el STB se entrega cerrado (sin contraseña de configuración para el cliente), no permite ver más aplicaciones ni entrar a Play Store para instalar otras. Además, aunque el esquema comercial contempla entregar el STB cerrado, persiste una dificultad constante para que las aplicaciones incluidas en la venta queden visibles y estables en la pantalla principal del launcher Android.",
+        impact: "El cliente recibe un equipo limitado o sin los accesos directos acordados en la propuesta comercial.",
+        evidenceImg: "",
+        evidenceLabel: "",
+        technician: "",
+        solvedDate: "",
+        version: "",
+        solutionNotes: "",
+        history: [
+          { date: "2026-12-18", status: "pending", by: "Hernán / Catalina", note: "Garantizar que el catálogo de apps ofertado quede siempre visible en el home del launcher aun con el equipo cerrado." }
+        ]
+      },
+      {
+        id: "STB-003",
+        title: "Fallas recurrentes al configurar fondo de pantalla personalizado en Android",
+        category: "Branding / Wallpaper",
+        priority: "Media",
+        icon: "wallpaper",
+        status: "pending",
+        reportedDate: "2026-12-18",
+        reportedNote: "Requerimiento recurrente en proyectos corporativos",
+        description: "Configurar y fijar un fondo de pantalla personalizado en el launcher Android falla repetidamente o se revierte. Para Qinaya es indispensable poder dejar fácilmente una imagen de fondo personalizada con la marca del cliente o proyecto.",
+        impact: "Afecta la personalización institucional exigida por aliados y empresas en cada entrega de equipos.",
+        evidenceImg: "",
+        evidenceLabel: "",
+        technician: "",
+        solvedDate: "",
+        version: "",
+        solutionNotes: "",
+        history: [
+          { date: "2026-12-18", status: "pending", by: "Hernán / Catalina", note: "Se requiere mecanismo estable y rápido para fijar wallpaper corporativo sin que falle ni se pierda." }
+        ]
+      },
+      {
+        id: "STB-004",
+        title: "Falta de accesos visibles de Audio/Pantalla y problemas de sonido por HDMI",
+        category: "Audio / Pantalla HDMI",
+        priority: "Alta",
+        icon: "audio",
+        status: "pending",
+        reportedDate: "2026-12-18",
+        reportedNote: "Incidencia frecuente de experiencia de usuario",
+        description: "Desde el menú de Configuración no hay accesos rápidos y visibles para ajustar opciones vitales como salida de audio y resolución/pantalla. Además, el STB presenta fallos intermitentes de sonido por HDMI, obligando a los usuarios a conectar audífonos o parlantes en la salida trasera del dispositivo.",
+        impact: "Experiencia incómoda para usuarios con baja experticia técnica y aumento en tickets de soporte por falta de audio.",
+        evidenceImg: "",
+        evidenceLabel: "",
+        technician: "",
+        solvedDate: "",
+        version: "",
+        solutionNotes: "",
+        history: [
+          { date: "2026-12-18", status: "pending", by: "Hernán / Catalina", note: "Estabilizar audio HDMI y exponer controles claros de Audio y Pantalla en el panel de Configuración del usuario." }
+        ]
+      },
+      {
+        id: "STB-005",
+        title: "Sin botón visible en pantalla para 'Atrás' o 'Cerrar aplicaciones'",
+        category: "Navegación / UX",
+        priority: "Media",
+        icon: "nav",
+        status: "pending",
+        reportedDate: "2026-12-18",
+        reportedNote: "Mejora clave de usabilidad para usuarios nuevos",
+        description: "El dispositivo no cuenta con una barra o botón visible en pantalla para retroceder ('Atrás') o cerrar aplicaciones abiertas. Actualmente el usuario debe saber hacer clic derecho con el mouse, y cuando una app deja de responder al retroceso le toca buscar la tecla Home en el teclado.",
+        impact: "Dificulta el manejo diario a usuarios con poca experiencia tecnológica, quienes sienten que el equipo se 'quedó bloqueado'.",
+        evidenceImg: "",
+        evidenceLabel: "",
+        technician: "",
+        solvedDate: "",
+        version: "",
+        solutionNotes: "",
+        history: [
+          { date: "2026-12-18", status: "pending", by: "Hernán / Catalina", note: "Habilitar barra de navegación visible o botón flotante con Atrás / Inicio / Cerrar apps." }
+        ]
+      }
+    ];
+
+    let issues = [];
+    let activeStatusFilter = "all";
+
+    function todayISO() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2700);
+    }
+
+    // -------------------------------------------------------------------------
+    // PERSISTENCIA (LOCAL + CLOUD OPCIONAL GOOGLE SHEETS)
+    // -------------------------------------------------------------------------
+    function loadLocal() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+      } catch (e) { console.warn(e); }
+      return JSON.parse(JSON.stringify(DEFAULT_ISSUES));
+    }
+
+    function saveLocal() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(issues));
+      } catch (e) { console.warn("Error guardando en localStorage:", e); }
+    }
+
+    function normalizeDateStr(val) {
+      if (!val) return "";
+      const s = String(val).trim();
+      if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+      const d = new Date(s);
+      if (!isNaN(d.getTime())) {
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, "0");
+        const day = String(d.getDate()).padStart(2, "0");
+        return `${y}-${m}-${day}`;
+      }
+      return s;
+    }
+
+    async function syncFromCloud() {
+      if (!GOOGLE_SCRIPT_URL) return;
+      try {
+        const res = await fetch(GOOGLE_SCRIPT_URL + "?action=list&t=" + Date.now(), { method: "GET", redirect: "follow" });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && data.ok && Array.isArray(data.issues) && data.issues.length > 0) {
+          issues = data.issues.map(it => ({
+            ...it,
+            reportedDate: normalizeDateStr(it.reportedDate),
+            solvedDate: normalizeDateStr(it.solvedDate),
+            history: Array.isArray(it.history) ? it.history.map(h => ({ ...h, date: normalizeDateStr(h.date) })) : []
+          }));
+          saveLocal();
+          render();
+          showToast("☁️ Tablero sincronizado desde Google Sheets");
+        } else if (data && data.ok && Array.isArray(data.issues) && data.issues.length === 0) {
+          // Sembrar los 5 errores iniciales en la hoja vacía
+          await pushToCloud("seed", { issues });
+          showToast("☁️ Los 5 errores iniciales se cargaron en tu Google Sheet");
+        }
+      } catch (e) {
+        console.warn("No se pudo sincronizar desde la nube:", e);
+      }
+    }
+
+    async function pushToCloud(action, payload) {
+      if (!GOOGLE_SCRIPT_URL) return;
+      try {
+        await fetch(GOOGLE_SCRIPT_URL, {
+          method: "POST",
+          redirect: "follow",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action, ...payload })
+        });
+      } catch (e) {
+        console.warn("Error enviando a la nube:", e);
+        showToast("⚠️ Guardado local (sin conexión a la nube)");
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // RENDER KPIs Y TARJETAS
+    // -------------------------------------------------------------------------
+    function renderKPIs() {
+      const total = issues.length;
+      const pending = issues.filter(i => i.status === "pending").length;
+      const progress = issues.filter(i => i.status === "progress").length;
+      const resolved = issues.filter(i => i.status === "resolved").length;
+
+      document.getElementById("kpiTotal").textContent = total;
+      document.getElementById("kpiPending").textContent = pending;
+      document.getElementById("kpiProgress").textContent = progress;
+      document.getElementById("kpiResolved").textContent = resolved;
+
+      const pctResolved = total ? Math.round((resolved / total) * 100) : 0;
+      const pctProgress = total ? Math.round((progress / total) * 100) : 0;
+
+      document.getElementById("progressPct").textContent = `${pctResolved}% resuelto (${resolved} de ${total})`;
+      document.getElementById("progGreen").style.width = `${pctResolved}%`;
+      document.getElementById("progAmber").style.width = `${pctProgress}%`;
+    }
+
+    function getStatusMeta(st) {
+      if (st === "resolved") return { cls: "resolved", cardCls: "status-resolved", label: "Solucionado", dotSymbol: "✓", btnText: "✅ Ver / Editar Solución" };
+      if (st === "progress") return { cls: "progress", cardCls: "status-progress", label: "En Progreso", dotSymbol: "⋯", btnText: "🔧 Actualizar / Cerrar" };
+      return { cls: "pending", cardCls: "status-pending", label: "Pendiente", dotSymbol: "!", btnText: "🔧 Marcar Avance / Solución" };
+    }
+
+    function getPrioClass(p) {
+      if (p === "Crítica") return "prio-critica";
+      if (p === "Alta") return "prio-alta";
+      return "prio-media";
+    }
+
+    function escHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function render() {
+      renderKPIs();
+
+      const prioFilter = document.getElementById("prioFilter").value;
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+
+      const filtered = issues.filter(item => {
+        if (activeStatusFilter !== "all" && item.status !== activeStatusFilter) return false;
+        if (prioFilter !== "all" && item.priority !== prioFilter) return false;
+        if (q) {
+          const hay = `${item.id} ${item.title} ${item.category} ${item.description} ${item.technician} ${item.solutionNotes} ${item.version}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const listEl = document.getElementById("issuesList");
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="empty-state"><strong>No hay incidencias que coincidan con este filtro.</strong><br/>Prueba cambiando el estado o reporta un nuevo error con el botón superior.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(item => {
+        const sm = getStatusMeta(item.status);
+        const svgIcon = TECH_ICONS[item.icon] || TECH_ICONS.wrench;
+
+        const evidenceHTML = item.evidenceImg
+          ? `
+            <div class="evidence-row">
+              <button type="button" class="evidence-thumb-btn" data-lightbox-img="${escHtml(item.evidenceImg)}" data-lightbox-cap="${escHtml(item.evidenceLabel || item.title)}">
+                <img src="${escHtml(item.evidenceImg)}" alt="Evidencia" />
+                <div>
+                  <span>📷 ${escHtml(item.evidenceLabel || "Ver foto de evidencia")}</span>
+                  <small>Clic para ampliar evidencia</small>
+                </div>
+              </button>
+            </div>
+          `
+          : "";
+
+        const solDateLabel = item.status === "resolved" ? "Fecha de Solución" : "Última Actualización Técnica";
+        const solDateVal = item.solvedDate ? item.solvedDate : (item.status === "pending" ? "Sin fecha aún" : "En curso");
+        const techVal = item.technician ? escHtml(item.technician) : "Sin asignar";
+        const notesVal = item.solutionNotes
+          ? escHtml(item.solutionNotes)
+          : (item.status === "pending" ? "Pendiente de respuesta y fecha de corrección por parte del equipo técnico." : "Sin notas adicionales.");
+
+        return `
+          <article class="issue-card ${sm.cardCls}">
+            <div class="issue-main">
+              <!-- Icono técnico + semáforo -->
+              <div class="tech-visual" title="${escHtml(item.category)}">
+                ${svgIcon}
+                <span class="tech-status-dot">${sm.dotSymbol}</span>
+              </div>
+
+              <!-- Contenido -->
+              <div>
+                <div class="issue-meta-top">
+                  <span class="ticket-id">${escHtml(item.id)}</span>
+                  <span class="status-badge ${sm.cls}"><span class="status-dot-mini"></span>${sm.label}</span>
+                  <span class="prio-badge ${getPrioClass(item.priority)}">Prioridad ${escHtml(item.priority)}</span>
+                  <span class="cat-badge">${escHtml(item.category)}</span>
+                </div>
+
+                <h2 class="issue-title">${escHtml(item.title)}</h2>
+                <p class="issue-desc">${escHtml(item.description)}</p>
+
+                <div class="impact-line">
+                  <span>${item.status === "resolved" ? "✅" : "⚠️"}</span>
+                  <span>${escHtml(item.impact)}</span>
+                </div>
+
+                ${evidenceHTML}
+
+                <div class="solution-panel">
+                  <div class="sol-item">
+                    <label>Fecha Reporte</label>
+                    <div class="val">${escHtml(item.reportedDate)}</div>
+                  </div>
+                  <div class="sol-item">
+                    <label>Técnico Responsable</label>
+                    <div class="val">${techVal}</div>
+                  </div>
+                  <div class="sol-item">
+                    <label>${solDateLabel}</label>
+                    <div class="val ${item.status === "resolved" ? "green-val" : ""}">${escHtml(solDateVal)}</div>
+                  </div>
+                  ${item.version ? `
+                  <div class="sol-item">
+                    <label>Versión / Parche</label>
+                    <div class="val green-val">${escHtml(item.version)}</div>
+                  </div>` : ""}
+                  <div class="sol-notes">
+                    <strong style="color:var(--navy);">Seguimiento técnico:</strong> ${notesVal}
+                  </div>
+                </div>
+              </div>
+
+              <!-- Botones de acción -->
+              <div class="issue-actions">
+                <button type="button" class="btn-update-status" data-open-update="${escHtml(item.id)}">
+                  ${sm.btnText}
+                </button>
+                <div class="btn-mini-row">
+                  <button type="button" class="btn-mini" data-open-history="${escHtml(item.id)}">🕒 Historial (${(item.history || []).length})</button>
+                  <button type="button" class="btn-mini danger" data-delete-id="${escHtml(item.id)}">🗑️ Borrar</button>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    // -------------------------------------------------------------------------
+    // MODALES Y EVENTOS
+    // -------------------------------------------------------------------------
+    function openModal(id) { document.getElementById(id).classList.add("open"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+    document.querySelectorAll("[data-close-modal]").forEach(btn => {
+      btn.addEventListener("click", () => closeModal(btn.dataset.closeModal));
+    });
+    document.querySelectorAll(".modal-backdrop").forEach(bd => {
+      bd.addEventListener("click", (e) => { if (e.target === bd) bd.classList.remove("open"); });
+    });
+
+    function syncStatusRadios(val) {
+      document.querySelectorAll("#updStatusSelector .st-opt").forEach(lbl => {
+        const input = lbl.querySelector("input");
+        const st = lbl.dataset.st;
+        input.checked = (st === val);
+        lbl.className = "st-opt" + (st === val ? ` sel-${st}` : "");
+      });
+    }
+
+    document.querySelectorAll("#updStatusSelector .st-opt").forEach(lbl => {
+      lbl.addEventListener("click", () => syncStatusRadios(lbl.dataset.st));
+    });
+
+    // Delegación de clics en la lista de errores
+    document.getElementById("issuesList").addEventListener("click", (e) => {
+      const updBtn = e.target.closest("[data-open-update]");
+      if (updBtn) {
+        const item = issues.find(x => x.id === updBtn.dataset.openUpdate);
+        if (!item) return;
+        document.getElementById("updId").value = item.id;
+        document.getElementById("updTicketLabel").textContent = `${item.id} · ${item.title}`;
+        syncStatusRadios(item.status === "pending" ? "resolved" : item.status);
+        document.getElementById("updTech").value = item.technician || "";
+        document.getElementById("updDate").value = item.solvedDate || todayISO();
+        document.getElementById("updVersion").value = item.version || "";
+        document.getElementById("updNotes").value = item.solutionNotes || "";
+        openModal("updateModal");
+        return;
+      }
+
+      const histBtn = e.target.closest("[data-open-history]");
+      if (histBtn) {
+        const item = issues.find(x => x.id === histBtn.dataset.openHistory);
+        if (!item) return;
+        document.getElementById("historyModalTitle").textContent = `🕒 Historial · ${item.id}`;
+        const hist = item.history || [];
+        document.getElementById("historyList").innerHTML = hist.length
+          ? hist.slice().reverse().map(h => {
+              const sm = getStatusMeta(h.status);
+              return `
+                <div class="history-item h-${h.status}">
+                  <div style="display:flex; justify-content:space-between; gap:8px; margin-bottom:4px;">
+                    <strong>${escHtml(h.by || "Equipo")}</strong>
+                    <span style="font-size:0.74rem; color:var(--text-muted); font-weight:700;">${escHtml(h.date)} · ${sm.label}</span>
+                  </div>
+                  <div>${escHtml(h.note)}</div>
+                </div>
+              `;
+            }).join("")
+          : `<div style="color:var(--text-muted);">Sin movimientos registrados aún.</div>`;
+        openModal("historyModal");
+        return;
+      }
+
+      const delBtn = e.target.closest("[data-delete-id]");
+      if (delBtn) {
+        const id = delBtn.dataset.deleteId;
+        if (!confirm(`¿Seguro que deseas eliminar el registro ${id}?`)) return;
+        issues = issues.filter(x => x.id !== id);
+        saveLocal();
+        pushToCloud("delete", { id });
+        render();
+        showToast(`🗑️ Registro ${id} eliminado`);
+        return;
+      }
+
+      const lbBtn = e.target.closest("[data-lightbox-img]");
+      if (lbBtn) {
+        document.getElementById("lightboxImg").src = lbBtn.dataset.lightboxImg;
+        document.getElementById("lightboxCaption").textContent = lbBtn.dataset.lightboxCap || "Evidencia";
+        openModal("lightboxModal");
+      }
+    });
+
+    // Guardar actualización técnica
+    document.getElementById("updateForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const id = document.getElementById("updId").value;
+      const item = issues.find(x => x.id === id);
+      if (!item) return;
+
+      const newStatus = document.querySelector('input[name="updStatus"]:checked').value;
+      const tech = document.getElementById("updTech").value.trim();
+      const dt = document.getElementById("updDate").value;
+      const ver = document.getElementById("updVersion").value.trim();
+      const notes = document.getElementById("updNotes").value.trim();
+
+      item.status = newStatus;
+      item.technician = tech;
+      item.solvedDate = dt;
+      item.version = ver;
+      item.solutionNotes = notes;
+      if (!Array.isArray(item.history)) item.history = [];
+      item.history.push({
+        date: dt,
+        status: newStatus,
+        by: tech,
+        note: (ver ? `[${ver}] ` : "") + notes
+      });
+
+      saveLocal();
+      render();
+      closeModal("updateModal");
+      showToast(newStatus === "resolved" ? `🟢 ${id} marcado como SOLUCIONADO` : `💾 ${id} actualizado correctamente`);
+      await pushToCloud("upsert", { issue: item });
+    });
+
+    // Abrir modal Nuevo Error
+    document.getElementById("btnAddIssue").addEventListener("click", () => {
+      document.getElementById("addForm").reset();
+      document.getElementById("newReportedDate").value = todayISO();
+      openModal("addModal");
+    });
+
+    // Guardar Nuevo Error
+    document.getElementById("addForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const maxNum = issues.reduce((m, it) => {
+        const n = parseInt((it.id || "").replace(/\D/g, ""), 10);
+        return isNaN(n) ? m : Math.max(m, n);
+      }, 0);
+      const nextId = `STB-${String(maxNum + 1).padStart(3, "0")}`;
+
+      const fileInput = document.getElementById("newImageFile");
+      let evidenceDataUrl = "";
+      if (fileInput.files && fileInput.files[0]) {
+        evidenceDataUrl = await new Promise((resolve) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = () => resolve("");
+          reader.readAsDataURL(fileInput.files[0]);
+        });
+      }
+
+      const repDate = document.getElementById("newReportedDate").value || todayISO();
+      const newIssue = {
+        id: nextId,
+        title: document.getElementById("newTitle").value.trim(),
+        category: document.getElementById("newCategory").value,
+        priority: document.getElementById("newPriority").value,
+        icon: document.getElementById("newIcon").value,
+        status: "pending",
+        reportedDate: repDate,
+        reportedNote: "Reportado desde tablero de seguimiento",
+        description: document.getElementById("newDesc").value.trim(),
+        impact: document.getElementById("newImpact").value.trim(),
+        evidenceImg: evidenceDataUrl,
+        evidenceLabel: evidenceDataUrl ? "Evidencia adjunta" : "",
+        technician: "",
+        solvedDate: "",
+        version: "",
+        solutionNotes: "",
+        history: [
+          { date: repDate, status: "pending", by: "Hernán", note: "Incidencia creada en el tablero de seguimiento." }
+        ]
+      };
+
+      issues.unshift(newIssue);
+      saveLocal();
+      render();
+      closeModal("addModal");
+      showToast(`🔴 Nuevo error ${nextId} agregado al seguimiento`);
+      await pushToCloud("upsert", { issue: newIssue });
+    });
+
+    // Filtros
+    function setStatusFilter(st) {
+      activeStatusFilter = st;
+      document.querySelectorAll("#statusFilterPills .pill").forEach(p => {
+        const f = p.dataset.filter;
+        p.className = "pill";
+        if (f === st) {
+          p.classList.add(st === "pending" ? "active-red" : (st === "progress" ? "active-amber" : (st === "resolved" ? "active-green" : "active")));
+        }
+      });
+      render();
+    }
+
+    document.querySelectorAll("#statusFilterPills .pill").forEach(btn => {
+      btn.addEventListener("click", () => setStatusFilter(btn.dataset.filter));
+    });
+    document.querySelectorAll("[data-quick-filter]").forEach(card => {
+      card.addEventListener("click", () => setStatusFilter(card.dataset.quickFilter));
+    });
+    document.getElementById("prioFilter").addEventListener("change", render);
+    document.getElementById("searchInput").addEventListener("input", render);
+
+    // Exportar Excel (.CSV)
+    document.getElementById("btnExportCSV").addEventListener("click", () => {
+      const esc = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+      const headers = ["ID", "Estado", "Prioridad", "Categoria", "Titulo", "Descripcion", "Impacto", "Fecha Reporte", "Tecnico Responsable", "Fecha Solucion", "Version / Parche", "Detalle Solucion"];
+      const lines = [headers.map(esc).join(",")];
+      issues.forEach(it => {
+        const sm = getStatusMeta(it.status);
+        lines.push([
+          it.id, sm.label, it.priority, it.category, it.title, it.description, it.impact,
+          it.reportedDate, it.technician || "Sin asignar", it.solvedDate || "", it.version || "", it.solutionNotes || ""
+        ].map(esc).join(","));
+      });
+      const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `Seguimiento_Errores_STB_Qinaya_${todayISO()}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("📥 Reporte Excel (.CSV) descargado");
+    });
+
+    // Inicialización
+    issues = loadLocal();
+    if (GOOGLE_SCRIPT_URL) {
+      const badge = document.getElementById("syncBadge");
+      badge.textContent = "☁️ Sincronizado en la nube";
+      badge.classList.add("cloud");
+      const btnSync = document.getElementById("btnSyncNow");
+      btnSync.style.display = "inline-flex";
+      btnSync.addEventListener("click", syncFromCloud);
+      syncFromCloud();
+    }
+    render();
+  </script>
+</body>
+</html>
