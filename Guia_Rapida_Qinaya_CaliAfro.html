@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="es" prefix="og: http://ogp.me/ns#">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Meta tags para vista previa en WhatsApp y redes sociales -->
+  <title>Guía de Inicio Rápido | Qinaya · Proyecto CaliAfro</title>
+  <meta name="title" content="Guía de Inicio Rápido | Qinaya · Proyecto CaliAfro" />
+  <meta name="description" content="Configura tu dispositivo Qinaya en 7 sencillos pasos. Acceso a video-tutoriales, manual paso a paso y Centro de Ayuda para emprendedores CaliAfro." />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://hernana71.github.io/kit-bienvenida-qinaya/Guia_Rapida_Qinaya_CaliAfro.html" />
+  <meta property="og:title" content="Guía de Inicio Rápido | Qinaya · Proyecto CaliAfro" />
+  <meta property="og:description" content="Configura tu dispositivo Qinaya en 7 sencillos pasos. Video-tutoriales, guía PDF y Centro de Ayuda para emprendedores." />
+  <meta property="og:image" content="https://hernana71.github.io/kit-bienvenida-qinaya/fondoQinayaCaliAfro.jpeg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://hernana71.github.io/kit-bienvenida-qinaya/fondoQinayaCaliAfro.jpeg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --purple: #6b21a8;
+      --purple-dark: #4c1d95;
+      --purple-soft: #faf5ff;
+      --navy: #0f294d;
+      --gold: #d97706;
+      --gold-soft: #fffbeb;
+      --green: #15803d;
+      --text: #334155;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --bg: #f6f4ef;
+      --white: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.55;
+      color: var(--text);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 10% 10%, rgba(107, 33, 168, 0.08), transparent 35%),
+        radial-gradient(circle at 90% 15%, rgba(217, 119, 6, 0.08), transparent 38%);
+      padding: 18px 14px 70px;
+    }
+
+    .guide-container {
+      max-width: 840px;
+      margin: 0 auto;
+      background: var(--white);
+      border-radius: 20px;
+      box-shadow: 0 14px 36px rgba(15, 41, 77, 0.1);
+      overflow: hidden;
+      border: 1px solid rgba(226, 232, 240, 0.9);
+    }
+
+    /* BANNER SUPERIOR CON IMAGEN CALIAFRO */
+    .hero-banner {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      background: #fff8ee;
+      border-bottom: 4px solid var(--purple);
+    }
+
+    .hero-banner-img {
+      width: 100%;
+      height: auto;
+      max-height: 360px;
+      object-fit: cover;
+      object-position: center 22%;
+      display: block;
+    }
+
+    .banner-strip {
+      background: linear-gradient(135deg, var(--purple-dark) 0%, var(--purple) 52%, #b45309 100%);
+      color: #ffffff;
+      padding: 18px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .banner-strip h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(1.35rem, 3.8vw, 1.8rem);
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      line-height: 1.15;
+    }
+
+    .banner-strip p {
+      font-size: 0.92rem;
+      color: rgba(255, 255, 255, 0.92);
+      margin-top: 3px;
+    }
+
+    .banner-badge {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      color: #fef08a;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* CONTENIDO PRINCIPAL */
+    .guide-body {
+      padding: 30px 32px 34px;
+    }
+
+    .welcome-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 24px;
+      align-items: center;
+      margin-bottom: 30px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .kit-photo {
+      width: 100%;
+      border-radius: 14px;
+      box-shadow: 0 8px 20px rgba(15, 41, 77, 0.12);
+      border: 1px solid var(--border);
+      display: block;
+    }
+
+    .welcome-text h2 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 10px;
+      line-height: 1.2;
+    }
+
+    .welcome-text p {
+      font-size: 0.98rem;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+
+    .quick-links-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 15px;
+      border-radius: 10px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.86rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.15s, opacity 0.15s;
+    }
+    .btn-link:hover { transform: translateY(-1px); opacity: 0.94; }
+
+    .btn-purple {
+      background: linear-gradient(135deg, var(--purple-dark), var(--purple));
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(107, 33, 168, 0.25);
+    }
+
+    .btn-outline {
+      background: var(--gold-soft);
+      color: #92400e;
+      border: 1.5px solid #fcd34d;
+    }
+
+    /* PASOS */
+    .steps-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .steps-container {
+      display: grid;
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+
+    .step-card {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      padding: 15px 18px;
+      border-radius: 13px;
+      background: #fafbfc;
+      border: 1px solid var(--border);
+      transition: border-color 0.2s, transform 0.15s;
+    }
+
+    .step-card:hover {
+      border-color: #c4b5fd;
+      background: #ffffff;
+    }
+
+    .step-number {
+      background: linear-gradient(135deg, var(--purple-dark), var(--purple));
+      color: #ffffff;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(107, 33, 168, 0.22);
+    }
+
+    .step-text {
+      font-size: 0.96rem;
+      color: var(--text);
+    }
+
+    .step-text strong { color: var(--navy); }
+
+    /* CAJA QR CENTRO DE AYUDA */
+    .help-center-box {
+      background: linear-gradient(135deg, #faf5ff 0%, #fffbeb 100%);
+      border: 2px dashed var(--purple);
+      border-radius: 18px;
+      padding: 26px;
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      margin-top: 28px;
+    }
+
+    .qr-wrap {
+      background: #ffffff;
+      padding: 12px;
+      border-radius: 14px;
+      box-shadow: 0 6px 16px rgba(107, 33, 168, 0.12);
+      border: 1px solid #e9d5ff;
+      flex-shrink: 0;
+      text-align: center;
+    }
+
+    .qr-code {
+      width: 152px;
+      height: 152px;
+      display: block;
+    }
+
+    .qr-caption {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--purple-dark);
+      margin-top: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .help-text h3 {
+      font-family: 'Outfit', sans-serif;
+      color: var(--purple-dark);
+      font-size: 1.32rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .help-text p {
+      font-size: 0.94rem;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .help-highlights {
+      font-weight: 700;
+      color: var(--navy);
+      font-size: 0.9rem;
+      margin-bottom: 14px;
+    }
+
+    .footer {
+      margin-top: 30px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* BOTÓN IMPRIMIR */
+    .btn-print {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: linear-gradient(135deg, var(--purple-dark), var(--purple));
+      color: #ffffff;
+      border: none;
+      padding: 13px 20px;
+      border-radius: 999px;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      box-shadow: 0 10px 22px rgba(107, 33, 168, 0.35);
+      z-index: 100;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-print:hover { opacity: 0.94; }
+
+    @media (max-width: 680px) {
+      body { padding: 10px 8px 75px; }
+      .guide-body { padding: 20px 16px 24px; }
+      .banner-strip { padding: 15px 18px; }
+      .welcome-grid { grid-template-columns: 1fr; gap: 16px; }
+      .help-center-box { flex-direction: column; text-align: center; padding: 22px 16px; }
+      .quick-links-row { justify-content: center; }
+    }
+
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      .guide-container { box-shadow: none; max-width: 100%; border-radius: 0; border: none; }
+      .btn-print, .no-print { display: none !important; }
+      .step-card, .help-center-box { break-inside: avoid; }
+      .banner-strip { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <button class="btn-print" onclick="window.print()">
+    <span>🖨️</span> Imprimir / Guardar PDF
+  </button>
+
+  <main class="guide-container">
+    <!-- Banner principal CaliAfro -->
+    <div class="hero-banner">
+      <img
+        src="fondoQinayaCaliAfro.jpeg"
+        alt="Alcaldía de Santiago de Cali · Bienestar Social | Qinaya - Proyecto CaliAfro"
+        class="hero-banner-img"
+      />
+      <div class="banner-strip">
+        <div>
+          <h1>Guía de Inicio Rápido · Dispositivo Qinaya</h1>
+          <p>Activa tu computador en la nube en 7 sencillos pasos</p>
+        </div>
+        <span class="banner-badge">✦ Proyecto CaliAfro</span>
+      </div>
+    </div>
+
+    <div class="guide-body">
+      <!-- Bienvenida + Foto del Kit -->
+      <section class="welcome-grid">
+        <img
+          src="Imagen%20del%20kit%20de%20bienvenida%20Qinaya.jpeg"
+          alt="Kit de Bienvenida Qinaya"
+          class="kit-photo"
+        />
+        <div class="welcome-text">
+          <h2>¡Hola, Emprendedor!</h2>
+          <p>
+            Bienvenido a la comunidad <strong>Qinaya · CaliAfro</strong>. Sigue estos sencillos pasos para conectar
+            tu dispositivo y potenciar tu negocio, estudios y proyectos con la velocidad de la nube.
+          </p>
+          <div class="quick-links-row no-print">
+            <a href="centro_ayuda_caliafro.html" class="btn-link btn-purple">
+              🎬 Ver Videos y Centro de Ayuda
+            </a>
+            <a href="Guia_Qinaya_CaliAfro.pdf" target="_blank" class="btn-link btn-outline">
+              📘 Guía Visual Paso a Paso (PDF)
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7 Pasos -->
+      <h2 class="steps-title">🚀 7 Pasos para encender y usar tu Qinaya</h2>
+      <div class="steps-container">
+        <div class="step-card">
+          <div class="step-number">1</div>
+          <div class="step-text">
+            <strong>Ubica la Mini USB y pon las pilas:</strong> Voltea el mouse inalámbrico; en la parte inferior está guardada la <strong>Mini USB</strong> (esa única pieza da señal tanto al mouse como al teclado). Ponle pilas nuevas al mouse, al teclado y al control remoto revisando los polos (+ / -).
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-number">2</div>
+          <div class="step-text">
+            <strong>Conecta tu dispositivo Qinaya:</strong> Enchufa la <strong>Mini USB</strong> en un puerto USB trasero, conecta el <strong>cable HDMI</strong> a tu televisor o monitor, y por último conecta el <strong>adaptador de corriente</strong> a la pared.
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-number">3</div>
+          <div class="step-text">
+            <strong>Selecciona la entrada en tu TV:</strong> Enciende tu televisor y con su control remoto oprime el botón <strong>INPUT</strong> o <strong>SOURCE</strong> para elegir el puerto <strong>HDMI</strong> donde conectaste tu Qinaya.
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-number">4</div>
+          <div class="step-text">
+            <strong>Conéctate a Internet:</strong> Si tu módem está cerca, conecta un <strong>cable de red (cable azul)</strong> directo al puerto LAN del Qinaya para máxima velocidad. Si usas <strong>Wi-Fi</strong>, haz clic en <strong>Wi-Fi</strong> o el ícono ⚙️ en pantalla, elige tu red y escribe tu clave.
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-number">5</div>
+          <div class="step-text">
+            <strong>Abre tu Computador Virtual:</strong> En la pantalla de inicio haz clic en el ícono <strong>Qinaya Compu</strong> e ingresa el usuario (correo) y la contraseña que recibiste.
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-number">6</div>
+          <div class="step-text">
+            <strong>Explora tus herramientas de trabajo:</strong> Ya dentro de tu escritorio virtual encontrarás <strong>Google Chrome</strong>, <strong>LibreOffice Calc</strong> (hojas de cálculo tipo Excel), <strong>LibreOffice Writer</strong>, <strong>Canva</strong> y <strong>ChatGPT</strong> listos para impulsar tu emprendimiento.
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-number">7</div>
+          <div class="step-text">
+            <strong>¿Dudas o necesitas ayuda con tu clave?</strong> Ingresa a nuestro <strong>Centro de Ayuda CaliAfro</strong> (con videos paso a paso, guía descargable y preguntas frecuentes) o contáctanos directamente por soporte.
+          </div>
+        </div>
+      </div>
+
+      <!-- Caja QR hacia Centro de Ayuda CaliAfro -->
+      <section class="help-center-box">
+        <div class="qr-wrap">
+          <img
+            src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&margin=6&data=https://hernana71.github.io/kit-bienvenida-qinaya/centro_ayuda_caliafro.html"
+            alt="Código QR Centro de Ayuda CaliAfro"
+            class="qr-code"
+          />
+          <div class="qr-caption">Escanea con tu celular</div>
+        </div>
+
+        <div class="help-text">
+          <h3>¿Necesitas más ayuda o ver los videos?</h3>
+          <p>
+            Escanea este código QR con la cámara de tu celular para entrar al
+            <strong>Centro de Ayuda y Preguntas Frecuentes de CaliAfro</strong> (exclusivo para tu dispositivo Qinaya).
+          </p>
+          <p class="help-highlights">
+            ✅ Video de Capacitación · ✅ Videos paso a paso · ✅ Guía PDF descargable · ✅ Soporte directo
+          </p>
+          <a href="centro_ayuda_caliafro.html" class="btn-link btn-purple no-print">
+            Abrir Centro de Ayuda CaliAfro →
+          </a>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <p><strong>Qinaya</strong> · Tecnología en la Nube para Emprendedores | Proyecto CaliAfro · 2026</p>
+        <p style="font-size: 0.75rem; margin-top: 4px;">Alcaldía de Santiago de Cali · Secretaría de Bienestar Social | Qinaya</p>
+      </footer>
+    </div>
+  </main>
+</body>
+</html>
