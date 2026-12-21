@@ -7,12 +7,12 @@
   <!-- Meta tags para vista previa en WhatsApp y redes sociales -->
   <title>Guía de Inicio Rápido | Qinaya · Proyecto CaliAfro</title>
   <meta name="title" content="Guía de Inicio Rápido | Qinaya · Proyecto CaliAfro" />
-  <meta name="description" content="Configura tu dispositivo Qinaya en 7 sencillos pasos. Acceso a video-tutoriales, manual paso a paso y Centro de Ayuda para emprendedores CaliAfro." />
+  <meta name="description" content="Conoce qué viene en tu Kit Qinaya y aprende a conectarlo en 7 sencillos pasos. Acceso directo a videos paso a paso y Centro de Ayuda CaliAfro." />
 
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://hernana71.github.io/kit-bienvenida-qinaya/Guia_Rapida_Qinaya_CaliAfro.html" />
   <meta property="og:title" content="Guía de Inicio Rápido | Qinaya · Proyecto CaliAfro" />
-  <meta property="og:description" content="Configura tu dispositivo Qinaya en 7 sencillos pasos. Video-tutoriales, guía PDF y Centro de Ayuda para emprendedores." />
+  <meta property="og:description" content="Conoce qué viene en tu Kit Qinaya y conéctalo en 7 sencillos pasos. Videos tutoriales, manual PDF y Centro de Ayuda." />
   <meta property="og:image" content="https://hernana71.github.io/kit-bienvenida-qinaya/fondoQinayaCaliAfro.jpeg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://hernana71.github.io/kit-bienvenida-qinaya/fondoQinayaCaliAfro.jpeg" />
@@ -26,10 +26,12 @@
       --purple: #6b21a8;
       --purple-dark: #4c1d95;
       --purple-soft: #faf5ff;
+      --purple-border: #e9d5ff;
       --navy: #0f294d;
       --gold: #d97706;
       --gold-soft: #fffbeb;
       --green: #15803d;
+      --green-soft: #f0fdf4;
       --text: #334155;
       --text-muted: #64748b;
       --border: #e2e8f0;
@@ -119,40 +121,91 @@
 
     /* CONTENIDO PRINCIPAL */
     .guide-body {
-      padding: 30px 32px 34px;
+      padding: 28px 30px 34px;
+    }
+
+    /* SECCIÓN 0: QUÉ TRAE TU KIT */
+    .kit-intro-box {
+      background: #fafbfc;
+      border: 1.5px solid var(--purple-border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 30px;
     }
 
     .welcome-grid {
       display: grid;
-      grid-template-columns: 1fr 1.25fr;
+      grid-template-columns: 0.95fr 1.25fr;
       gap: 24px;
       align-items: center;
-      margin-bottom: 30px;
-      padding-bottom: 24px;
-      border-bottom: 1px solid var(--border);
+    }
+
+    .kit-photo-wrap {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 6px;
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 20px rgba(15, 41, 77, 0.1);
     }
 
     .kit-photo {
       width: 100%;
-      border-radius: 14px;
-      box-shadow: 0 8px 20px rgba(15, 41, 77, 0.12);
-      border: 1px solid var(--border);
+      max-height: 360px;
+      object-fit: cover;
+      object-position: center 45%;
+      border-radius: 10px;
       display: block;
+    }
+
+    .kit-photo-caption {
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--purple-dark);
+      padding: 7px 6px 3px;
     }
 
     .welcome-text h2 {
       font-family: 'Outfit', sans-serif;
-      font-size: 1.65rem;
+      font-size: 1.55rem;
       font-weight: 800;
       color: var(--navy);
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       line-height: 1.2;
     }
 
     .welcome-text p {
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       color: var(--text);
       margin-bottom: 14px;
+    }
+
+    .kit-boxes-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .kit-box-item {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--purple);
+      border-radius: 10px;
+      padding: 10px 13px;
+      font-size: 0.9rem;
+    }
+
+    .kit-box-item.gold {
+      border-left-color: var(--gold);
+    }
+
+    .kit-box-item strong {
+      color: var(--navy);
+      display: block;
+      margin-bottom: 2px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.95rem;
     }
 
     .quick-links-row {
@@ -164,11 +217,12 @@
     .btn-link {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 9px 15px;
-      border-radius: 10px;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 11px;
       font-family: 'Outfit', sans-serif;
-      font-size: 0.86rem;
+      font-size: 0.92rem;
       font-weight: 700;
       text-decoration: none;
       transition: transform 0.15s, opacity 0.15s;
@@ -178,7 +232,7 @@
     .btn-purple {
       background: linear-gradient(135deg, var(--purple-dark), var(--purple));
       color: #ffffff;
-      box-shadow: 0 4px 12px rgba(107, 33, 168, 0.25);
+      box-shadow: 0 5px 14px rgba(107, 33, 168, 0.28);
     }
 
     .btn-outline {
@@ -187,10 +241,16 @@
       border: 1.5px solid #fcd34d;
     }
 
+    .btn-big {
+      padding: 14px 26px;
+      font-size: 1.05rem;
+      border-radius: 13px;
+    }
+
     /* PASOS */
     .steps-title {
       font-family: 'Outfit', sans-serif;
-      font-size: 1.15rem;
+      font-size: 1.18rem;
       font-weight: 800;
       color: var(--navy);
       margin-bottom: 16px;
@@ -202,7 +262,7 @@
     .steps-container {
       display: grid;
       gap: 14px;
-      margin-bottom: 32px;
+      margin-bottom: 30px;
     }
 
     .step-card {
@@ -213,7 +273,7 @@
       border-radius: 13px;
       background: #fafbfc;
       border: 1px solid var(--border);
-      transition: border-color 0.2s, transform 0.15s;
+      transition: border-color 0.2s;
     }
 
     .step-card:hover {
@@ -244,62 +304,61 @@
 
     .step-text strong { color: var(--navy); }
 
-    /* CAJA QR CENTRO DE AYUDA */
+    /* CAJA DE ACCESO DIRECTO AL CENTRO DE AYUDA (SIN QR EXTRA) */
     .help-center-box {
       background: linear-gradient(135deg, #faf5ff 0%, #fffbeb 100%);
-      border: 2px dashed var(--purple);
+      border: 2px solid var(--purple);
       border-radius: 18px;
-      padding: 26px;
-      display: flex;
-      align-items: center;
-      gap: 26px;
-      margin-top: 28px;
-    }
-
-    .qr-wrap {
-      background: #ffffff;
-      padding: 12px;
-      border-radius: 14px;
-      box-shadow: 0 6px 16px rgba(107, 33, 168, 0.12);
-      border: 1px solid #e9d5ff;
-      flex-shrink: 0;
+      padding: 28px 26px;
       text-align: center;
+      margin-top: 26px;
+      box-shadow: 0 8px 22px rgba(107, 33, 168, 0.08);
     }
 
-    .qr-code {
-      width: 152px;
-      height: 152px;
-      display: block;
-    }
-
-    .qr-caption {
-      font-size: 0.72rem;
-      font-weight: 700;
+    .help-icon-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: #ffffff;
+      border: 1px solid var(--purple-border);
       color: var(--purple-dark);
-      margin-top: 6px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
       text-transform: uppercase;
       letter-spacing: 0.4px;
     }
 
-    .help-text h3 {
+    .help-center-box h3 {
       font-family: 'Outfit', sans-serif;
-      color: var(--purple-dark);
-      font-size: 1.32rem;
+      color: var(--navy);
+      font-size: 1.4rem;
       font-weight: 800;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
-    .help-text p {
-      font-size: 0.94rem;
+    .help-center-box p {
+      font-size: 0.96rem;
       color: var(--text);
-      margin-bottom: 10px;
+      max-width: 580px;
+      margin: 0 auto 14px;
     }
 
     .help-highlights {
       font-weight: 700;
-      color: var(--navy);
+      color: var(--purple-dark);
       font-size: 0.9rem;
-      margin-bottom: 14px;
+      margin-bottom: 20px;
+    }
+
+    .help-buttons {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
     }
 
     .footer {
@@ -335,18 +394,19 @@
 
     @media (max-width: 680px) {
       body { padding: 10px 8px 75px; }
-      .guide-body { padding: 20px 16px 24px; }
+      .guide-body { padding: 18px 14px 24px; }
+      .kit-intro-box { padding: 16px 14px; }
       .banner-strip { padding: 15px 18px; }
       .welcome-grid { grid-template-columns: 1fr; gap: 16px; }
-      .help-center-box { flex-direction: column; text-align: center; padding: 22px 16px; }
-      .quick-links-row { justify-content: center; }
+      .quick-links-row, .help-buttons { flex-direction: column; }
+      .btn-link { width: 100%; }
     }
 
     @media print {
       body { background: #ffffff; padding: 0; }
       .guide-container { box-shadow: none; max-width: 100%; border-radius: 0; border: none; }
       .btn-print, .no-print { display: none !important; }
-      .step-card, .help-center-box { break-inside: avoid; }
+      .step-card, .help-center-box, .kit-intro-box { break-inside: avoid; }
       .banner-strip { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     }
   </style>
@@ -366,119 +426,131 @@
       />
       <div class="banner-strip">
         <div>
-          <h1>Guía de Inicio Rápido · Dispositivo Qinaya</h1>
-          <p>Activa tu computador en la nube en 7 sencillos pasos</p>
+          <h1>Guía de Inicio Rápido · Tu Kit Qinaya</h1>
+          <p>Conoce qué trae tu kit y conéctalo en 7 sencillos pasos</p>
         </div>
         <span class="banner-badge">✦ Proyecto CaliAfro</span>
       </div>
     </div>
 
     <div class="guide-body">
-      <!-- Bienvenida + Foto del Kit -->
-      <section class="welcome-grid">
-        <img
-          src="Imagen%20del%20kit%20de%20bienvenida%20Qinaya.jpeg"
-          alt="Kit de Bienvenida Qinaya"
-          class="kit-photo"
-        />
-        <div class="welcome-text">
-          <h2>¡Hola, Emprendedor!</h2>
-          <p>
-            Bienvenido a la comunidad <strong>Qinaya · CaliAfro</strong>. Sigue estos sencillos pasos para conectar
-            tu dispositivo y potenciar tu negocio, estudios y proyectos con la velocidad de la nube.
-          </p>
-          <div class="quick-links-row no-print">
-            <a href="centro_ayuda_caliafro.html" class="btn-link btn-purple">
-              🎬 Ver Videos y Centro de Ayuda
-            </a>
-            <a href="Guia_Qinaya_CaliAfro.pdf" target="_blank" class="btn-link btn-outline">
-              📘 Guía Visual Paso a Paso (PDF)
-            </a>
+      <!-- PRIMERO: CÓMO SE ENTREGA EL KIT Y QUÉ CONTIENE -->
+      <section class="kit-intro-box">
+        <div class="welcome-grid">
+          <div class="kit-photo-wrap">
+            <img
+              src="kitqinayatecladomouseydispositivo.jpeg"
+              alt="Kit Qinaya entregado en bolsa negra con caja del dispositivo Qinaya y caja de teclado y mouse"
+              class="kit-photo"
+            />
+            <div class="kit-photo-caption">📦 Así recibes tu Kit Qinaya (bolsa negra con 2 cajas)</div>
+          </div>
+
+          <div class="welcome-text">
+            <h2>¡Hola! Conoce qué viene en tu Kit Qinaya</h2>
+            <p>
+              Tu kit se entrega en una <strong>bolsa negra</strong> que trae <strong>2 cajas blancas</strong> con todo lo necesario para convertir tu televisor o pantalla en un computador:
+            </p>
+
+            <div class="kit-boxes-list">
+              <div class="kit-box-item">
+                <strong>1. Caja pequeña (Qinaya):</strong>
+                Trae tu <strong>dispositivo Qinaya</strong> (la cajita negra), el <strong>adaptador de corriente</strong>, el <strong>cable HDMI</strong> para el televisor y el <strong>control remoto</strong>.
+              </div>
+              <div class="kit-box-item gold">
+                <strong>2. Caja larga (Teclado y Mouse inalámbricos):</strong>
+                Trae tu <strong>teclado sin cables</strong>, tu <strong>mouse sin cables</strong> y la <strong>Mini USB</strong> (viene guardada en una ranura debajo del mouse y da señal a los dos).
+              </div>
+            </div>
+
+            <div class="quick-links-row no-print">
+              <a href="centro_ayuda_caliafro.html" class="btn-link btn-purple">
+                🎬 Ver Videos y Centro de Ayuda
+              </a>
+              <a href="Guia_Qinaya_CaliAfro.pdf" target="_blank" class="btn-link btn-outline">
+                📘 Manual Paso a Paso (PDF)
+              </a>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- 7 Pasos -->
-      <h2 class="steps-title">🚀 7 Pasos para encender y usar tu Qinaya</h2>
+      <!-- 7 PASOS -->
+      <h2 class="steps-title">🚀 7 Pasos sencillos para encender y usar tu Qinaya</h2>
       <div class="steps-container">
         <div class="step-card">
           <div class="step-number">1</div>
           <div class="step-text">
-            <strong>Ubica la Mini USB y pon las pilas:</strong> Voltea el mouse inalámbrico; en la parte inferior está guardada la <strong>Mini USB</strong> (esa única pieza da señal tanto al mouse como al teclado). Ponle pilas nuevas al mouse, al teclado y al control remoto revisando los polos (+ / -).
+            <strong>Ubica la Mini USB y pon las pilas:</strong> Saca el mouse de la caja larga y voltéalo; en la parte de abajo está guardada la <strong>Mini USB</strong> (esa única pieza hace funcionar tanto el mouse como el teclado). Ponle pilas nuevas al mouse, al teclado y al control remoto revisando los signos (+ / -).
           </div>
         </div>
 
         <div class="step-card">
           <div class="step-number">2</div>
           <div class="step-text">
-            <strong>Conecta tu dispositivo Qinaya:</strong> Enchufa la <strong>Mini USB</strong> en un puerto USB trasero, conecta el <strong>cable HDMI</strong> a tu televisor o monitor, y por último conecta el <strong>adaptador de corriente</strong> a la pared.
+            <strong>Conecta tu dispositivo Qinaya:</strong> Enchufa la <strong>Mini USB</strong> en un puerto USB trasero del Qinaya, conecta el <strong>cable HDMI</strong> a tu televisor o monitor, y por último conecta el <strong>adaptador de corriente</strong> a la pared.
           </div>
         </div>
 
         <div class="step-card">
           <div class="step-number">3</div>
           <div class="step-text">
-            <strong>Selecciona la entrada en tu TV:</strong> Enciende tu televisor y con su control remoto oprime el botón <strong>INPUT</strong> o <strong>SOURCE</strong> para elegir el puerto <strong>HDMI</strong> donde conectaste tu Qinaya.
+            <strong>Selecciona la entrada en tu TV:</strong> Enciende tu televisor y con su control remoto oprime el botón <strong>INPUT</strong> o <strong>SOURCE</strong> para elegir el puerto <strong>HDMI</strong> donde conectaste el cable.
           </div>
         </div>
 
         <div class="step-card">
           <div class="step-number">4</div>
           <div class="step-text">
-            <strong>Conéctate a Internet:</strong> Si tu módem está cerca, conecta un <strong>cable de red (cable azul)</strong> directo al puerto LAN del Qinaya para máxima velocidad. Si usas <strong>Wi-Fi</strong>, haz clic en <strong>Wi-Fi</strong> o el ícono ⚙️ en pantalla, elige tu red y escribe tu clave.
+            <strong>Conéctate a Internet:</strong> Si tu módem está cerca, conecta un <strong>cable de red (cable azul)</strong> directo al puerto LAN del Qinaya para mejor velocidad. Si usas <strong>Wi-Fi</strong>, haz clic en <strong>Wi-Fi</strong> o en el ícono ⚙️ en pantalla, elige tu red y escribe tu clave.
           </div>
         </div>
 
         <div class="step-card">
           <div class="step-number">5</div>
           <div class="step-text">
-            <strong>Abre tu Computador Virtual:</strong> En la pantalla de inicio haz clic en el ícono <strong>Qinaya Compu</strong> e ingresa el usuario (correo) y la contraseña que recibiste.
+            <strong>Abre tu Computador Virtual:</strong> En la pantalla de inicio haz clic en el ícono <strong>Qinaya Compu</strong> e ingresa el correo y la contraseña que recibiste.
           </div>
         </div>
 
         <div class="step-card">
           <div class="step-number">6</div>
           <div class="step-text">
-            <strong>Explora tus herramientas de trabajo:</strong> Ya dentro de tu escritorio virtual encontrarás <strong>Google Chrome</strong>, <strong>LibreOffice Calc</strong> (hojas de cálculo tipo Excel), <strong>LibreOffice Writer</strong>, <strong>Canva</strong> y <strong>ChatGPT</strong> listos para impulsar tu emprendimiento.
+            <strong>Explora tus programas listos para usar:</strong> Dentro de tu escritorio virtual encontrarás <strong>Google Chrome</strong>, <strong>LibreOffice Calc</strong> (hojas de cálculo como Excel), <strong>LibreOffice Writer</strong> (para textos y cartas), <strong>Canva</strong> y <strong>ChatGPT</strong> para estudiar, trabajar o hacer tus trámites diarios.
           </div>
         </div>
 
         <div class="step-card">
           <div class="step-number">7</div>
           <div class="step-text">
-            <strong>¿Dudas o necesitas ayuda con tu clave?</strong> Ingresa a nuestro <strong>Centro de Ayuda CaliAfro</strong> (con videos paso a paso, guía descargable y preguntas frecuentes) o contáctanos directamente por soporte.
+            <strong>¿Tienes alguna duda o problema con tu clave?</strong> Toca el botón de abajo para entrar al <strong>Centro de Ayuda CaliAfro</strong>, donde tienes videos cortos paso a paso, el manual visual y soporte directo.
           </div>
         </div>
       </div>
 
-      <!-- Caja QR hacia Centro de Ayuda CaliAfro -->
+      <!-- ACCESO DIRECTO AL CENTRO DE AYUDA (SIN SEGUNDO QR) -->
       <section class="help-center-box">
-        <div class="qr-wrap">
-          <img
-            src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&margin=6&data=https://hernana71.github.io/kit-bienvenida-qinaya/centro_ayuda_caliafro.html"
-            alt="Código QR Centro de Ayuda CaliAfro"
-            class="qr-code"
-          />
-          <div class="qr-caption">Escanea con tu celular</div>
-        </div>
-
-        <div class="help-text">
-          <h3>¿Necesitas más ayuda o ver los videos?</h3>
-          <p>
-            Escanea este código QR con la cámara de tu celular para entrar al
-            <strong>Centro de Ayuda y Preguntas Frecuentes de CaliAfro</strong> (exclusivo para tu dispositivo Qinaya).
-          </p>
-          <p class="help-highlights">
-            ✅ Video de Capacitación · ✅ Videos paso a paso · ✅ Guía PDF descargable · ✅ Soporte directo
-          </p>
-          <a href="centro_ayuda_caliafro.html" class="btn-link btn-purple no-print">
-            Abrir Centro de Ayuda CaliAfro →
+        <span class="help-icon-pill">💬 Soporte y Videos Paso a Paso</span>
+        <h3>¿Necesitas más ayuda o quieres ver los videos?</h3>
+        <p>
+          Toca el botón de abajo para ingresar directamente al <strong>Centro de Ayuda CaliAfro</strong>.
+          No necesitas escanear nada más: allí encontrarás videos explicativos, respuestas a las dudas más comunes y el manual descargable.
+        </p>
+        <p class="help-highlights">
+          ✅ Video de Capacitación · ✅ Videos paso a paso · ✅ Manual PDF ilustrado · ✅ Soporte directo
+        </p>
+        <div class="help-buttons no-print">
+          <a href="centro_ayuda_caliafro.html" class="btn-link btn-purple btn-big">
+            🎬 Toca aquí: Ir al Centro de Ayuda y Videos →
+          </a>
+          <a href="Guia_Qinaya_CaliAfro.pdf" target="_blank" class="btn-link btn-outline btn-big">
+            📘 Ver Manual Paso a Paso (PDF)
           </a>
         </div>
       </section>
 
       <footer class="footer">
-        <p><strong>Qinaya</strong> · Tecnología en la Nube para Emprendedores | Proyecto CaliAfro · 2026</p>
+        <p><strong>Qinaya</strong> · Tecnología en la Nube para tu Hogar, Estudio y Trabajo | Proyecto CaliAfro · 2026</p>
         <p style="font-size: 0.75rem; margin-top: 4px;">Alcaldía de Santiago de Cali · Secretaría de Bienestar Social | Qinaya</p>
       </footer>
     </div>
