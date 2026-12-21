@@ -140,29 +140,49 @@
       align-items: center;
     }
 
+    .kit-gallery {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .kit-gallery-top {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
     .kit-photo-wrap {
       background: #ffffff;
-      border-radius: 14px;
+      border-radius: 13px;
       padding: 6px;
       border: 1px solid var(--border);
-      box-shadow: 0 8px 20px rgba(15, 41, 77, 0.1);
+      box-shadow: 0 6px 16px rgba(15, 41, 77, 0.08);
+      overflow: hidden;
     }
 
     .kit-photo {
       width: 100%;
-      max-height: 360px;
+      aspect-ratio: 16 / 10;
       object-fit: cover;
-      object-position: center 45%;
-      border-radius: 10px;
+      object-position: center 20%;
+      border-radius: 9px;
       display: block;
+    }
+
+    .kit-photo.product-shot {
+      aspect-ratio: 16 / 9;
+      object-fit: contain;
+      background: #eceeef;
     }
 
     .kit-photo-caption {
       text-align: center;
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       font-weight: 700;
       color: var(--purple-dark);
-      padding: 7px 6px 3px;
+      padding: 6px 4px 2px;
+      line-height: 1.25;
     }
 
     .welcome-text h2 {
@@ -192,20 +212,27 @@
       border: 1px solid var(--border);
       border-left: 4px solid var(--purple);
       border-radius: 10px;
-      padding: 10px 13px;
-      font-size: 0.9rem;
+      padding: 11px 14px;
+      font-size: 0.91rem;
+      line-height: 1.5;
     }
 
     .kit-box-item.gold {
       border-left-color: var(--gold);
     }
 
-    .kit-box-item strong {
+    .kit-box-title {
       color: var(--navy);
       display: block;
-      margin-bottom: 2px;
+      margin-bottom: 3px;
       font-family: 'Outfit', sans-serif;
-      font-size: 0.95rem;
+      font-size: 0.96rem;
+      font-weight: 800;
+    }
+
+    .kit-box-item strong {
+      color: var(--navy);
+      font-weight: 700;
     }
 
     .quick-links-row {
@@ -437,13 +464,34 @@
       <!-- PRIMERO: CÓMO SE ENTREGA EL KIT Y QUÉ CONTIENE -->
       <section class="kit-intro-box">
         <div class="welcome-grid">
-          <div class="kit-photo-wrap">
-            <img
-              src="kitqinayatecladomouseydispositivo.jpeg"
-              alt="Kit Qinaya entregado en bolsa negra con caja del dispositivo Qinaya y caja de teclado y mouse"
-              class="kit-photo"
-            />
-            <div class="kit-photo-caption">📦 Así recibes tu Kit Qinaya (bolsa negra con 2 cajas)</div>
+          <div class="kit-gallery">
+            <div class="kit-gallery-top">
+              <div class="kit-photo-wrap">
+                <img
+                  src="fotokit1.png"
+                  alt="Entrega del Kit Qinaya en su bolsa negra"
+                  class="kit-photo"
+                />
+                <div class="kit-photo-caption">👜 Bolsa de entrega</div>
+              </div>
+              <div class="kit-photo-wrap">
+                <img
+                  src="fotokit3.png"
+                  alt="Las 2 cajas blancas del Kit Qinaya"
+                  class="kit-photo"
+                />
+                <div class="kit-photo-caption">📦 2 cajas adentro</div>
+              </div>
+            </div>
+
+            <div class="kit-photo-wrap">
+              <img
+                src="fotokit2.png"
+                alt="Contenido del Kit: Dispositivo Qinaya, Teclado y Mouse"
+                class="kit-photo product-shot"
+              />
+              <div class="kit-photo-caption">💻 Tu equipo: Dispositivo Qinaya, Teclado y Mouse</div>
+            </div>
           </div>
 
           <div class="welcome-text">
@@ -454,11 +502,11 @@
 
             <div class="kit-boxes-list">
               <div class="kit-box-item">
-                <strong>1. Caja pequeña (Qinaya):</strong>
+                <span class="kit-box-title">1. Caja pequeña (Qinaya):</span>
                 Trae tu <strong>dispositivo Qinaya</strong> (la cajita negra), el <strong>adaptador de corriente</strong>, el <strong>cable HDMI</strong> para el televisor y el <strong>control remoto</strong>.
               </div>
               <div class="kit-box-item gold">
-                <strong>2. Caja larga (Teclado y Mouse inalámbricos):</strong>
+                <span class="kit-box-title">2. Caja larga (Teclado y Mouse inalámbricos):</span>
                 Trae tu <strong>teclado sin cables</strong>, tu <strong>mouse sin cables</strong> y la <strong>Mini USB</strong> (viene guardada en una ranura debajo del mouse y da señal a los dos).
               </div>
             </div>
